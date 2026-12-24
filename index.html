@@ -2,14 +2,14 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>FinTrack 2027 — Personal Finance</title>
+  <title>FinTrack — Personal Finance</title>
 
   <!-- Mobile Home Screen / PWA Meta Tags -->
   <meta name="theme-color" content="#047857">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta id="meta-apple-title" name="apple-mobile-web-app-title" content="FinTrack 2027">
+  <meta id="meta-apple-title" name="apple-mobile-web-app-title" content="FinTrack">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,8 +23,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- SheetJS for Excel Import/Export -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-  <!-- Microsoft Authentication Library (MSAL.js) for Direct OneDrive Sync -->
-  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -86,10 +84,10 @@
           </div>
           <div class="min-w-0">
             <button onclick="openManageHeadingsModal('appTitle')" class="group flex items-center gap-1 text-left max-w-full" title="Tap to edit headings">
-              <h1 id="app-title-heading" class="text-base font-bold text-slate-900 tracking-tight truncate">FinTrack 2027</h1>
+              <h1 id="app-title-heading" class="text-base font-bold text-slate-900 tracking-tight truncate">FinTrack</h1>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil w-3 h-3 text-slate-400 group-hover:text-emerald-600 shrink-0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
             </button>
-            <button id="sync-status-badge" onclick="openQuickSyncModal()" class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-emerald-700 transition"><span class="w-2 h-2 rounded-full bg-sky-500"></span><span>Saved on Phone</span></button>
+            <button id="sync-status-badge" onclick="openQuickSyncModal()" class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-emerald-700 transition"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Auto-Save .xlsx On</span></button>
           </div>
         </div>
 
@@ -98,7 +96,7 @@
           <button id="btn-prev-month" class="p-1.5 rounded-lg hover:bg-white text-slate-600 transition active:scale-95" aria-label="Previous Month">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" class="lucide lucide-chevron-left w-4 h-4"><path d="m15 18-6-6 6-6"></path></svg>
           </button>
-          <select id="month-year-select" class="bg-transparent text-xs font-semibold text-slate-800 px-1.5 py-1 focus:outline-none cursor-pointer"><option value="2027-01" selected="">Jan 2027</option><option value="2027-02">Feb 2027</option><option value="2027-03">Mar 2027</option><option value="2027-04">Apr 2027</option><option value="2027-05">May 2027</option><option value="2027-06">Jun 2027</option><option value="2027-07">Jul 2027</option><option value="2027-08">Aug 2027</option><option value="2027-09">Sep 2027</option><option value="2027-10">Oct 2027</option><option value="2027-11">Nov 2027</option><option value="2027-12">Dec 2027</option><option value="2028-01">Jan 2028</option><option value="2028-02">Feb 2028</option><option value="2028-03">Mar 2028</option><option value="2028-04">Apr 2028</option><option value="2028-05">May 2028</option><option value="2028-06">Jun 2028</option><option value="2028-07">Jul 2028</option><option value="2028-08">Aug 2028</option><option value="2028-09">Sep 2028</option><option value="2028-10">Oct 2028</option><option value="2028-11">Nov 2028</option><option value="2028-12">Dec 2028</option><option value="2029-01">Jan 2029</option><option value="2029-02">Feb 2029</option><option value="2029-03">Mar 2029</option><option value="2029-04">Apr 2029</option><option value="2029-05">May 2029</option><option value="2029-06">Jun 2029</option><option value="2029-07">Jul 2029</option><option value="2029-08">Aug 2029</option><option value="2029-09">Sep 2029</option><option value="2029-10">Oct 2029</option><option value="2029-11">Nov 2029</option><option value="2029-12">Dec 2029</option></select>
+          <select id="month-year-select" class="bg-transparent text-xs font-semibold text-slate-800 px-1.5 py-1 focus:outline-none cursor-pointer"></select>
           <button id="btn-next-month" class="p-1.5 rounded-lg hover:bg-white text-slate-600 transition active:scale-95" aria-label="Next Month">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4"><path d="m9 18 6-6-6-6"></path></svg>
           </button>
@@ -121,7 +119,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-dashboard" aria-hidden="true" class="lucide lucide-layout-dashboard w-5 h-5"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
           <span class="text-[11px] font-medium">Home</span>
         </button>
-        <button data-tab="transactions" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 transition">
+        <button data-tab="transactions" class="nav-tab flex flex-col items-center justify-center gap-1 hover:text-slate-600 transition text-slate-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left-right" aria-hidden="true" class="lucide lucide-arrow-left-right w-5 h-5"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
           <span class="text-[11px] font-medium">Txns</span>
         </button>
@@ -129,7 +127,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pie-chart" aria-hidden="true" class="lucide lucide-pie-chart w-5 h-5"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg>
           <span class="text-[11px] font-medium">Budgets</span>
         </button>
-        <button data-tab="loans" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 transition">
+        <button data-tab="loans" class="nav-tab flex flex-col items-center justify-center gap-1 hover:text-slate-600 transition text-slate-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hand-coins" aria-hidden="true" class="lucide lucide-hand-coins w-5 h-5"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"></path><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"></path><path d="m2 16 6 6"></path><circle cx="16" cy="9" r="2.9"></circle><circle cx="6" cy="5" r="3"></circle></svg>
           <span class="text-[11px] font-medium">Loans</span>
         </button>
@@ -230,11 +228,11 @@
   </div>
 
   <!-- Generic Custom Modal (for Initial Balance Edit, Loan Add/Edit, Gold Loan Add/Edit, Confirmations) -->
-  <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+  <div id="custom-modal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center hidden">
     <div class="modal-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeCustomModal()"></div>
     <div class="relative z-10 w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-        <h3 id="custom-modal-title" class="text-base font-bold text-slate-900">Modal</h3>
+        <h3 id="custom-modal-title" class="text-base font-bold text-slate-900">Reset All Data?</h3>
         <button onclick="closeCustomModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
@@ -243,7 +241,7 @@
     </div>
   </div>
 
-  <!-- Application Logic (100% Offline Local Storage + Mobile Excel Sync) -->
+  <!-- Application Logic (100% Offline Local Storage + Automatic Same-File Excel Sync) -->
   <script>
     // =========================================================================
     // 1. CONSTANTS & DEFAULT DATA (Clean Start for Jan 1, 2027 Onwards)
@@ -266,7 +264,7 @@
     ];
 
     const DEFAULT_HEADINGS = {
-      appTitle: 'FinTrack 2027',
+      appTitle: 'FinTrack',
       heroBalance: 'Net Available Balance',
       accountsSection: 'Accounts & Balance Sheet',
       requirementSection: 'Requirement Split (Net Spend)',
@@ -307,7 +305,6 @@
       'Savings & Investments': 2000
     };
 
-    // Fresh zeroed starting balances for Jan 1, 2027 (user sets their own opening amounts)
     const DEFAULT_INITIAL_BALANCES = {
       'CASH': 0,
       'ICICI': 0,
@@ -317,24 +314,20 @@
       'WALLETS': 0
     };
 
-    const DEFAULT_ONEDRIVE_CONFIG = {
-      clientId: '',
-      authorityType: 'consumers', // 'consumers' (Personal MS) | 'common' (Work/School + Personal)
-      folder: 'FinTrack',
-      autoSync: true,
-      lastSync: null,
-      accountEmail: ''
-    };
-
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
     // =========================================================================
-    // 2. APPLICATION STATE (Fresh 2027 — No Previous 2026 Data)
+    // 2. APPLICATION STATE (Supports Past, Present & Future Years)
     // =========================================================================
+    function getCurrentMonthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
     const state = {
       activeTab: 'home',
-      selectedMonthKey: '2027-01', // Starts Jan 1, 2027
+      selectedMonthKey: getCurrentMonthKey(),
       transactions: [],
       loans: [],
       goldLoans: [],
@@ -345,34 +338,30 @@
         categories: [...DEFAULT_CATEGORIES],
         headings: { ...DEFAULT_HEADINGS },
         budgets: { ...DEFAULT_BUDGETS },
-        budgetsByMonth: {}, // Per-month overrides: { '2027-01': { 'Food': 3000 } }
-        initialBalancesByMonth: {
-          '2027-01': { ...DEFAULT_INITIAL_BALANCES }
-        },
+        budgetsByMonth: {},
+        initialBalancesByMonth: {},
         autoCarryForward: true,
-        lastExcelSync: null,
-        oneDrive: { ...DEFAULT_ONEDRIVE_CONFIG }
+        autoSaveExcel: true,
+        lastExcelSync: null
       },
-      // Local Excel sync state
+      // Persistent local Excel file / folder handle state (stored in IndexedDB)
       excelDirty: false,
+      excelSyncInProgress: false,
+      excelSyncQueued: false,
+      excelLockPending: false,
+      lockRetryTimer: null,
       linkedFileHandle: null,
-      // Microsoft OneDrive runtime state
-      oneDrive: {
-        msalInstance: null,
-        account: null,
-        syncing: false,
-        dirty: false,
-        lastError: '',
-        autoSyncTimer: null
-      },
+      linkedDirHandle: null,
+      linkedTargetName: '',
+      linkedPermissionState: 'prompt',
       // Mobile PWA install state
       deferredInstallPrompt: null,
       isStandalone: window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true,
       // Filters & UI sub-states
       txFilters: { search: '', account: 'ALL', category: 'ALL', requirement: 'ALL', type: 'ALL' },
-      budgetView: 'monthly', // 'monthly' | 'yearly'
-      loanSubTab: 'personal', // 'personal' | 'gold'
-      loanDirectionFilter: 'ALL', // 'ALL' | 'Credit' | 'Debit'
+      budgetView: 'monthly',
+      loanSubTab: 'personal',
+      loanDirectionFilter: 'ALL',
       txModalMode: 'debit',
       editingTxId: null,
       charts: { doughnut: null, bar: null },
@@ -380,6 +369,8 @@
     };
 
     const LOCAL_STORAGE_KEY = 'fintrack_2027_mobile_local_v1';
+    const HANDLE_DB_NAME = 'fintrack_2027_file_handles';
+    const HANDLE_STORE_NAME = 'handles';
 
     // Dynamic Accounts, Requirements, Categories & Headings Helpers
     function getAccounts() {
@@ -524,6 +515,7 @@
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const colors = type === 'error'
         ? 'bg-rose-600 text-white'
@@ -555,18 +547,17 @@
     }
 
     function updateSyncBadge() {
-      if (state.oneDrive.syncing) {
-        setSyncStatus('syncing', 'Syncing OneDrive...');
-      } else if (state.oneDrive.account) {
-        if (state.oneDrive.lastError) {
-          setSyncStatus('error', 'OneDrive Retry Needed');
-        } else if (state.oneDrive.dirty) {
-          setSyncStatus('dirty', 'Local + Sync OneDrive');
-        } else {
-          setSyncStatus('synced', 'Local + OneDrive Synced');
-        }
+      const hasLinkedTarget = Boolean(state.linkedFileHandle || state.linkedDirHandle);
+      if (state.excelSyncInProgress) {
+        setSyncStatus('syncing', 'Auto-Saving .xlsx...');
+      } else if (state.excelLockPending) {
+        setSyncStatus('dirty', 'Excel Open — Waiting...');
+      } else if (hasLinkedTarget && state.linkedPermissionState !== 'granted') {
+        setSyncStatus('dirty', 'Tap to Reconnect .xlsx');
       } else if (state.excelDirty) {
-        setSyncStatus('dirty', 'Update Excel / OneDrive');
+        setSyncStatus('dirty', hasLinkedTarget ? 'Tap to Sync .xlsx' : 'Choose Excel Folder');
+      } else if (hasLinkedTarget && state.settings.autoSaveExcel) {
+        setSyncStatus('synced', 'Auto-Save .xlsx On');
       } else if (state.settings.lastExcelSync) {
         setSyncStatus('synced', 'Excel Up to Date');
       } else {
@@ -574,27 +565,8 @@
       }
     }
 
-    function copyTextToClipboard(text, successMsg = 'Copied to clipboard!') {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        document.execCommand('copy');
-        ta.remove();
-        showToast(successMsg);
-      } catch (_) {
-        showToast('Could not copy automatically — please select and copy', 'info');
-      }
-    }
-
     // =========================================================================
-    // 4. LOCAL MOBILE PERSISTENCE (100% Offline, Instant Save)
+    // 4. LOCAL MOBILE PERSISTENCE (100% Offline, Instant Save + Auto Excel Sync)
     // =========================================================================
     function loadLocalState() {
       try {
@@ -605,7 +577,6 @@
         if (Array.isArray(parsed.loans)) state.loans = parsed.loans;
         if (Array.isArray(parsed.goldLoans)) state.goldLoans = parsed.goldLoans;
         if (typeof parsed.excelDirty === 'boolean') state.excelDirty = parsed.excelDirty;
-        if (typeof parsed.oneDriveDirty === 'boolean') state.oneDrive.dirty = parsed.oneDriveDirty;
         if (parsed.settings) {
           const loadedAccounts = Array.isArray(parsed.settings.accounts) && parsed.settings.accounts.length > 0
             ? parsed.settings.accounts
@@ -627,22 +598,22 @@
             headings: { ...DEFAULT_HEADINGS, ...(parsed.settings.headings || {}) },
             budgets: { ...DEFAULT_BUDGETS, ...(parsed.settings.budgets || {}) },
             budgetsByMonth: parsed.settings.budgetsByMonth || {},
-            initialBalancesByMonth: parsed.settings.initialBalancesByMonth || { '2027-01': { ...DEFAULT_INITIAL_BALANCES } },
+            initialBalancesByMonth: parsed.settings.initialBalancesByMonth || {},
             autoCarryForward: parsed.settings.autoCarryForward !== undefined ? parsed.settings.autoCarryForward : true,
-            lastExcelSync: parsed.settings.lastExcelSync || null,
-            oneDrive: { ...DEFAULT_ONEDRIVE_CONFIG, ...(parsed.settings.oneDrive || {}) }
+            autoSaveExcel: parsed.settings.autoSaveExcel !== undefined ? parsed.settings.autoSaveExcel : true,
+            lastExcelSync: parsed.settings.lastExcelSync || null
           };
         }
         return true;
-      } catch (_) {
+      } catch (err) {
+        console.warn('Could not load local state:', err);
         return false;
       }
     }
 
-    function saveLocalState(markDirty = true, triggerCloudSync = true) {
+    function saveLocalState(markDirty = true) {
       if (markDirty) {
         state.excelDirty = true;
-        state.oneDrive.dirty = true;
       }
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
@@ -650,55 +621,53 @@
           loans: state.loans,
           goldLoans: state.goldLoans,
           excelDirty: state.excelDirty,
-          oneDriveDirty: state.oneDrive.dirty,
           settings: state.settings
         }));
       } catch (_) {
         // Ignore storage quota or sandbox restrictions
       }
       updateSyncBadge();
-      if (markDirty && triggerCloudSync) {
-        scheduleOneDriveAutoSync();
-      }
     }
 
-    function initApp() {
+    async function initApp() {
       loadLocalState();
+      refreshMonthSelectorOptions();
       populateTxDropdowns();
       syncStaticHeadings();
       updateSyncBadge();
       renderApp();
-      initOneDriveMsal();
+      await restoreSavedFileHandle();
     }
 
-    // Local CRUD Helpers
-    async function saveSettingsToStore(markDirty = true, triggerCloudSync = true) {
-      populateTxDropdowns();
-      syncStaticHeadings();
-      saveLocalState(markDirty, triggerCloudSync);
-      renderApp();
-    }
-
-    // Local CRUD Helpers
+    // Local CRUD Helpers (with Automatic Linked Excel Sync)
     async function saveSettingsToStore(markDirty = true) {
       populateTxDropdowns();
       syncStaticHeadings();
       saveLocalState(markDirty);
+      let synced = false;
+      if (markDirty) synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
-    async function saveTransaction(tx) {
+    async function saveTransaction(tx, options = {}) {
       const idx = state.transactions.findIndex(t => t.id === tx.id);
       if (idx >= 0) state.transactions[idx] = tx;
       else state.transactions.push(tx);
+      refreshMonthSelectorOptions();
       saveLocalState(true);
+      let synced = false;
+      if (!options.deferExcelSync) synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
     async function deleteTransaction(id) {
       state.transactions = state.transactions.filter(t => t.id !== id);
       saveLocalState(true);
+      const synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
     async function saveLoan(loan) {
@@ -706,13 +675,17 @@
       if (idx >= 0) state.loans[idx] = loan;
       else state.loans.push(loan);
       saveLocalState(true);
+      const synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
     async function deleteLoan(id) {
       state.loans = state.loans.filter(l => l.id !== id);
       saveLocalState(true);
+      const synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
     async function saveGoldLoan(item) {
@@ -720,13 +693,17 @@
       if (idx >= 0) state.goldLoans[idx] = item;
       else state.goldLoans.push(item);
       saveLocalState(true);
+      const synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
     async function deleteGoldLoan(id) {
       state.goldLoans = state.goldLoans.filter(g => g.id !== id);
       saveLocalState(true);
+      const synced = await autoSaveLinkedExcel();
       renderApp();
+      return synced;
     }
 
     // =========================================================================
@@ -742,18 +719,33 @@
       return state.transactions.filter(t => (t.date || '').startsWith(yearStr));
     }
 
-    // Computes Initial, Credited, Debited, and Closing balances for a given monthKey
-    // Supports Auto Carry Forward from prior month if enabled and no manual override exists
+    function getEarliestTrackedMonthKey() {
+      let earliest = null;
+      state.transactions.forEach(tx => {
+        if (tx.date && tx.date.length >= 7) {
+          const mk = tx.date.slice(0, 7);
+          if (!earliest || mk < earliest) earliest = mk;
+        }
+      });
+      Object.keys(state.settings.initialBalancesByMonth || {}).forEach(mk => {
+        if (/^\d{4}-\d{2}$/.test(mk)) {
+          if (!earliest || mk < earliest) earliest = mk;
+        }
+      });
+      return earliest;
+    }
+
     function computeAccountBalances(monthKey, depth = 0) {
       const accounts = getAccounts();
       const manualMap = state.settings.initialBalancesByMonth?.[monthKey];
       let initialMap = {};
+      const earliestTracked = getEarliestTrackedMonthKey();
 
       if (manualMap) {
         accounts.forEach(acc => {
           initialMap[acc] = round2(manualMap[acc] ?? 0);
         });
-      } else if (state.settings.autoCarryForward && depth < 36 && monthKey > '2027-01') {
+      } else if (state.settings.autoCarryForward && depth < 120 && earliestTracked && monthKey > earliestTracked) {
         const prev = computeAccountBalances(getPrevMonthKey(monthKey), depth + 1);
         accounts.forEach(acc => {
           initialMap[acc] = prev[acc]?.closing ?? 0;
@@ -802,11 +794,104 @@
       const map = {};
       getBudgetCategories().forEach(cat => { map[cat] = 0; });
       txs.forEach(tx => {
-        if (tx.category && map.hasOwnProperty(tx.category)) {
+        if (tx.category && Object.prototype.hasOwnProperty.call(map, tx.category)) {
           map[tx.category] = round2(map[tx.category] + (Number(tx.debit) || 0) - (Number(tx.credit) || 0));
         }
       });
       return map;
+    }
+
+    // ------------------- AUTO INTEREST ENGINE (ENTRY DATE -> TODAY) -------------------
+    function parseISODateUTC(dateStr) {
+      if (!dateStr || typeof dateStr !== 'string') return null;
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim().slice(0, 10));
+      if (!m) return null;
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      const utc = Date.UTC(y, mo - 1, d);
+      const check = new Date(utc);
+      if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null;
+      return utc;
+    }
+
+    function formatLoanDuration(startDateStr, endDateStr, totalDays) {
+      if (totalDays <= 0) return '0 days';
+      if (totalDays === 1) return '1 day';
+      if (totalDays < 30) return `${totalDays} days`;
+
+      const s = new Date(parseISODateUTC(startDateStr));
+      const e = new Date(parseISODateUTC(endDateStr));
+      let years = e.getUTCFullYear() - s.getUTCFullYear();
+      let months = e.getUTCMonth() - s.getUTCMonth();
+      let days = e.getUTCDate() - s.getUTCDate();
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), 0)).getUTCDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      const parts = [];
+      if (years > 0) parts.push(`${years}y`);
+      if (months > 0) parts.push(`${months}m`);
+      if (days > 0 && years === 0) parts.push(`${days}d`);
+      return `${parts.join(' ')} (${totalDays}d)`;
+    }
+
+    function calculateLoanInterestByDate(principal, annualRate, entryDateStr, endDateStr = getTodayISO()) {
+      const p = round2(principal || 0);
+      const r = Math.max(0, round2(annualRate || 0));
+      const startUTC = parseISODateUTC(entryDateStr);
+      const effectiveEndStr = parseISODateUTC(endDateStr) !== null ? endDateStr : getTodayISO();
+      const endUTC = parseISODateUTC(effectiveEndStr);
+
+      if (startUTC === null || endUTC === null) {
+        return {
+          principal: p,
+          rate: r,
+          days: 0,
+          hasDate: false,
+          isFuture: false,
+          endDate: effectiveEndStr,
+          durationLabel: 'No entry date',
+          dailyInterest: round2((p * r) / (100 * 365)),
+          interest: 0,
+          total: p
+        };
+      }
+
+      const rawDiff = Math.floor((endUTC - startUTC) / 86400000);
+      const isFuture = rawDiff < 0;
+      const days = isFuture ? 0 : rawDiff;
+      const interest = round2((p * r * days) / (100 * 365));
+      const dailyInterest = round2((p * r) / (100 * 365));
+      const total = round2(p + interest);
+      const durationLabel = isFuture
+        ? 'Starts in future'
+        : (days === 0 ? '0 days (Today)' : formatLoanDuration(entryDateStr, effectiveEndStr, days));
+
+      return {
+        principal: p,
+        rate: r,
+        days,
+        hasDate: true,
+        isFuture,
+        endDate: effectiveEndStr,
+        durationLabel,
+        dailyInterest,
+        interest,
+        total
+      };
+    }
+
+    function getPersonalLoanCalc(loan) {
+      const endDate = (loan?.settled && loan?.settledDate) ? loan.settledDate : getTodayISO();
+      return calculateLoanInterestByDate(loan?.amount || 0, loan?.rate || 0, loan?.date || '', endDate);
+    }
+
+    function getGoldLoanCalc(item) {
+      return calculateLoanInterestByDate(item?.principal || 0, item?.rate || 0, item?.date || '', getTodayISO());
     }
 
     // =========================================================================
@@ -817,7 +902,6 @@
       const main = document.getElementById('main-content');
       if (!main) return;
 
-      // Destroy existing charts before re-rendering
       if (state.charts.doughnut) { state.charts.doughnut.destroy(); state.charts.doughnut = null; }
       if (state.charts.bar) { state.charts.bar.destroy(); state.charts.bar = null; }
 
@@ -827,7 +911,7 @@
       else if (state.activeTab === 'loans') renderLoansTab(main);
       else if (state.activeTab === 'tools') renderToolsTab(main);
 
-      lucide.createIcons();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
     function updateNavUI() {
@@ -857,8 +941,7 @@
       const netSpend = round2(totalDebits - totalCredits);
 
       const recentTxs = monthTxs.slice(0, 5);
-      const isFreshSetup = state.selectedMonthKey === '2027-01'
-        && state.transactions.length === 0
+      const isFreshSetup = state.transactions.length === 0
         && accounts.every(a => (balances[a]?.initial || 0) === 0);
 
       const reqColorPalette = [
@@ -871,36 +954,60 @@
         'bg-teal-50 text-teal-700 border-teal-100'
       ];
 
+      const hasLinkedTarget = Boolean(state.linkedFileHandle || state.linkedDirHandle);
+      const needsReconnect = hasLinkedTarget && state.linkedPermissionState !== 'granted';
+      const canUseNativePicker = !isCrossOriginSubframe() && (typeof window.showDirectoryPicker === 'function' || typeof window.showSaveFilePicker === 'function');
+
       container.innerHTML = `
-        ${(state.excelDirty || (state.oneDrive.account && state.oneDrive.dirty)) ? `
-          <!-- Pending Local Excel / OneDrive Sync Banner -->
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        ${needsReconnect ? `
+          <!-- 1-Tap Reconnect Banner after reopening app -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <i data-lucide="${state.oneDrive.account ? 'cloud-upload' : 'file-spreadsheet'}" class="w-4 h-4 text-amber-600 shrink-0"></i>
-              <span class="text-xs font-semibold text-amber-900 truncate">
-                ${state.oneDrive.account ? 'Ready to sync Local + OneDrive' : 'New changes ready for Excel / OneDrive'}
+              <i data-lucide="folder-sync" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+              <span class="text-xs font-semibold text-emerald-950 truncate">
+                Reconnect Auto-Save to ${escapeHtml(state.linkedTargetName || 'your Excel file')}
               </span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${state.oneDrive.account ? `
-                <button onclick="syncBothLocalAndOneDrive()" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-bold hover:bg-sky-700 active:scale-95 transition">
-                  Sync Both
-                </button>
-              ` : `
-                <button onclick="openQuickSyncModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 active:scale-95 transition">
-                  Save / Sync
-                </button>
-              `}
+            <button onclick="reconnectLinkedExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700 active:scale-95 transition shrink-0">
+              Reconnect
+            </button>
+          </div>
+        ` : (!hasLinkedTarget && canUseNativePicker) ? `
+          <!-- Initial Setup Banner: Pick Folder Once for Automatic Updates -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="folder-plus" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span class="text-xs font-semibold text-amber-900 truncate">
+                Choose a folder once to auto-update Excel on every save
+              </span>
             </div>
+            <button onclick="${typeof window.showDirectoryPicker === 'function' ? 'pickFolderForExcel()' : 'linkNewExcelLocation()'}" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 active:scale-95 transition shrink-0">
+              Choose Folder
+            </button>
+          </div>
+        ` : state.excelDirty ? `
+          <!-- Pending Local Excel Update Banner -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span class="text-xs font-semibold text-amber-900 truncate">
+                ${hasLinkedTarget
+                  ? `Update ${escapeHtml(state.linkedTargetName || 'linked .xlsx')}`
+                  : 'Save your latest changes to .xlsx'}
+              </span>
+            </div>
+            <button onclick="${hasLinkedTarget ? 'exportToExcel()' : 'openQuickSyncModal()'}" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 active:scale-95 transition shrink-0">
+              ${hasLinkedTarget ? 'Sync Now' : 'Save .xlsx'}
+            </button>
           </div>
         ` : ''}
 
         ${isFreshSetup ? `
-          <!-- Fresh Jan 2027 Onboarding Prompt -->
+          <!-- Fresh Onboarding Prompt -->
           <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-bold text-sky-900">Ready for Jan 1, 2027!</div>
-              <div class="text-[11px] text-sky-700">Set your opening balances across your ${accounts.length} accounts to begin.</div>
+              <div class="text-xs font-bold text-sky-900">Ready to start tracking!</div>
+              <div class="text-[11px] text-sky-700">Set your opening balances for ${formatMonthLabel(state.selectedMonthKey)} across your ${accounts.length} accounts.</div>
             </div>
             <button onclick="openInitialBalancesModal()" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">
               Set Balances
@@ -1073,7 +1180,6 @@
         return true;
       });
 
-      // Group by Date
       const grouped = {};
       filtered.forEach(tx => {
         const d = tx.date || 'No Date';
@@ -1090,7 +1196,6 @@
             <input type="text" id="tx-search-input" value="${escapeHtml(f.search)}" placeholder="Search expenses, accounts, categories..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
 
-          <!-- Filter Dropdowns Row -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             <select onchange="updateTxFilter('type', this.value)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shrink-0">
               <option value="ALL" ${f.type === 'ALL' ? 'selected' : ''}>All Types</option>
@@ -1145,7 +1250,6 @@
         searchEl.addEventListener('input', (e) => {
           state.txFilters.search = e.target.value;
           renderApp();
-          // Restore focus & cursor
           const newInput = document.getElementById('tx-search-input');
           if (newInput) {
             newInput.focus();
@@ -1183,7 +1287,7 @@
           </button>
         </div>
 
-        <!-- Quick Budget Controls (Regular Monthly Updates + Edit Sections) -->
+        <!-- Quick Budget Controls -->
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="openBulkBudgetModal()" class="py-2.5 px-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold shadow-xs hover:bg-emerald-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
             <i data-lucide="sliders" class="w-4 h-4"></i>
@@ -1279,11 +1383,11 @@
         </div>
       `;
 
-      // Render Chart.js visualizations
       renderBudgetCharts(cats, spendMap, isYearly, yearStr);
     }
 
     function renderBudgetCharts(cats, spendMap, isYearly, yearStr) {
+      if (typeof Chart === 'undefined') return;
       const positiveCats = cats.filter(c => (spendMap[c] || 0) > 0);
       const doughnutCtx = document.getElementById('budget-doughnut-chart');
       if (doughnutCtx) {
@@ -1349,7 +1453,6 @@
       const isGold = state.loanSubTab === 'gold';
 
       container.innerHTML = `
-        <!-- Sub-tab Switcher -->
         <div class="grid grid-cols-2 bg-slate-200/70 p-1 rounded-2xl">
           <button onclick="setLoanSubTab('personal')" class="py-2 text-xs font-bold rounded-xl transition ${!isGold ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600'}">
             ${escapeHtml(getHeading('personalLoansTab'))}
@@ -1369,34 +1472,50 @@
 
     function renderPersonalLoansSubTab(container) {
       const loans = state.loans;
+      const todayLabel = formatShortDate(getTodayISO());
+      const calcInterest = (l) => getPersonalLoanCalc(l).interest;
+      const calcTotal = (l) => getPersonalLoanCalc(l).total;
+
+      const activeCredits = loans.filter(l => l.direction === 'Credit' && !l.settled && l.nature !== 'Written off');
+      const activeDebits = loans.filter(l => l.direction === 'Debit' && !l.settled);
+
       const totalGiven = round2(loans.filter(l => l.direction === 'Credit' && !l.settled).reduce((s, l) => s + Number(l.amount || 0), 0));
       const writtenOff = round2(loans.filter(l => l.direction === 'Credit' && l.nature === 'Written off' && !l.settled).reduce((s, l) => s + Number(l.amount || 0), 0));
-      const activeReceivable = round2(totalGiven - writtenOff);
-      const totalBorrowed = round2(loans.filter(l => l.direction === 'Debit' && !l.settled).reduce((s, l) => s + Number(l.amount || 0), 0));
-      const netBalance = round2(activeReceivable - totalBorrowed);
+      const activePrincipalGiven = round2(totalGiven - writtenOff);
+      const totalInterestGiven = round2(activeCredits.reduce((s, l) => s + calcInterest(l), 0));
+      const grandTotalReceivable = round2(activePrincipalGiven + totalInterestGiven);
+
+      const totalBorrowed = round2(activeDebits.reduce((s, l) => s + Number(l.amount || 0), 0));
+      const totalInterestBorrowed = round2(activeDebits.reduce((s, l) => s + calcInterest(l), 0));
+      const grandTotalBorrowed = round2(totalBorrowed + totalInterestBorrowed);
 
       const filtered = loans.filter(l => state.loanDirectionFilter === 'ALL' || l.direction === state.loanDirectionFilter);
+      const filteredPrincipal = round2(filtered.reduce((s, l) => s + Number(l.amount || 0), 0));
+      const filteredInterest = round2(filtered.reduce((s, l) => s + calcInterest(l), 0));
+      const filteredGrandTotal = round2(filteredPrincipal + filteredInterest);
 
       container.innerHTML = `
-        <!-- Summary Banner -->
         <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-3 mb-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[11px] font-semibold text-slate-500 uppercase">Active Receivable</div>
-              <div class="text-2xl font-extrabold text-emerald-700">${formatINR(activeReceivable)}</div>
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Grand Total Receivable</div>
+              <div class="text-2xl font-extrabold text-emerald-700">${formatINR(grandTotalReceivable)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">
+                Principal: <b>${formatINR(activePrincipalGiven)}</b> + Accrued Int: <b class="text-amber-700">${formatINR(totalInterestGiven)}</b>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Auto-calculated till ${todayLabel}</div>
             </div>
-            <button onclick="openPersonalLoanModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700">
+            <button onclick="openPersonalLoanModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 shrink-0">
               + Add Loan
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-100 text-xs">
             <div><span class="text-slate-400 block text-[10px]">Total Given</span><span class="font-bold text-slate-800">${formatINR(totalGiven)}</span></div>
             <div><span class="text-slate-400 block text-[10px]">Written Off</span><span class="font-bold text-rose-600">${formatINR(writtenOff)}</span></div>
-            <div><span class="text-slate-400 block text-[10px]">Borrowed / Net</span><span class="font-bold text-slate-800">${formatINR(totalBorrowed)}</span></div>
+            <div><span class="text-slate-400 block text-[10px]">Borrowed (w/ Int)</span><span class="font-bold text-slate-800">${formatINR(grandTotalBorrowed)}</span></div>
           </div>
         </div>
 
-        <!-- Filter Chips -->
         <div class="flex items-center gap-2 mb-3">
           ${['ALL', 'Credit', 'Debit'].map(dir => `
             <button onclick="setLoanDirectionFilter('${dir}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${state.loanDirectionFilter === dir ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600'}">
@@ -1405,16 +1524,19 @@
           `).join('')}
         </div>
 
-        <!-- Loans List -->
         <div class="space-y-2.5">
           ${filtered.length === 0 ? `
             <div class="bg-white rounded-2xl border border-slate-200/80 p-7 text-center text-slate-400">
               <i data-lucide="hand-coins" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
               <p class="text-xs font-semibold text-slate-600">No personal loans added yet</p>
-              <p class="text-[11px] mt-1">Tap "+ Add Loan" above to track money lent or borrowed from 2027 onwards.</p>
+              <p class="text-[11px] mt-1">Tap "+ Add Loan" above to track money lent or borrowed with auto-calculated interest.</p>
             </div>
           ` : filtered.map(l => {
             const isWrittenOff = l.nature === 'Written off';
+            const calc = getPersonalLoanCalc(l);
+            const rate = calc.rate;
+            const interest = calc.interest;
+            const total = calc.total;
             return `
               <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-xs ${l.settled ? 'opacity-60' : ''}">
                 <div class="flex items-start justify-between gap-2">
@@ -1422,72 +1544,108 @@
                     <div class="text-sm font-bold text-slate-800 ${l.settled ? 'line-through' : ''}">${escapeHtml(l.name)}</div>
                     <div class="flex flex-wrap items-center gap-1.5 mt-1">
                       <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${isWrittenOff ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${escapeHtml(l.nature)}</span>
+                      ${rate > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">${rate}% p.a.</span>` : ''}
                       <span class="text-[10px] text-slate-400">${l.date ? formatShortDate(l.date) : 'No date'}</span>
+                      ${calc.hasDate
+                        ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${calc.isFuture ? 'bg-slate-100 text-slate-500' : 'bg-sky-50 text-sky-700'}">${escapeHtml(calc.durationLabel)}</span>`
+                        : (rate > 0 ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700">Set date for int.</span>` : '')
+                      }
                     </div>
+                    ${l.settled && l.settledDate ? `<div class="text-[10px] text-emerald-700 mt-1">Settled on ${formatShortDate(l.settledDate)}</div>` : ''}
                   </div>
                   <div class="text-right shrink-0">
-                    <div class="text-sm font-extrabold ${l.direction === 'Credit' ? 'text-emerald-700' : 'text-rose-600'}">${formatINR(l.amount)}</div>
+                    <div class="text-sm font-extrabold ${l.direction === 'Credit' ? 'text-emerald-700' : 'text-rose-600'}">${formatINR(total)}</div>
                     <button onclick="toggleLoanSettled('${l.id}')" class="mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-lg border ${l.settled ? 'bg-emerald-100 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-600'}">
                       ${l.settled ? 'Settled ✓' : 'Mark Settled'}
                     </button>
                   </div>
                 </div>
+                ${rate > 0 ? `
+                  <div class="grid grid-cols-3 gap-2 pt-2 mt-2 border-t border-slate-100 text-xs">
+                    <div><span class="text-[10px] text-slate-400 block">Principal</span><span class="font-bold text-slate-800">${formatINR(l.amount)}</span></div>
+                    <div><span class="text-[10px] text-slate-400 block">Interest (${calc.days}d)</span><span class="font-bold text-amber-700">${formatINR(interest)}</span></div>
+                    <div class="text-right"><span class="text-[10px] text-slate-400 block">Total</span><span class="font-extrabold text-slate-900">${formatINR(total)}</span></div>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')}
         </div>
+
+        ${filtered.length > 0 ? `
+          <div class="mt-4 bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Grand Totals (${state.loanDirectionFilter === 'ALL' ? 'All Personal Loans' : state.loanDirectionFilter === 'Credit' ? 'Given / Credits' : 'Taken / Debits'})
+              </div>
+              <span class="text-[10px] text-slate-400">Till ${todayLabel}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div><span class="text-[10px] text-slate-400 block">Principal</span><span class="font-bold text-white">${formatINR(filteredPrincipal)}</span></div>
+              <div><span class="text-[10px] text-slate-400 block">Accrued Int.</span><span class="font-bold text-amber-300">${formatINR(filteredInterest)}</span></div>
+              <div class="text-right"><span class="text-[10px] text-slate-400 block">Grand Total</span><span class="font-extrabold text-emerald-300">${formatINR(filteredGrandTotal)}</span></div>
+            </div>
+          </div>
+        ` : ''}
       `;
     }
 
     function renderGoldLoansSubTab(container) {
       const items = state.goldLoans;
+      const todayLabel = formatShortDate(getTodayISO());
       const totalPrincipal = round2(items.reduce((s, g) => s + Number(g.principal || 0), 0));
-      const totalInterest = round2(items.reduce((s, g) => s + round2((Number(g.principal || 0) * Number(g.rate || 0)) / 100), 0));
+      const totalInterest = round2(items.reduce((s, g) => s + getGoldLoanCalc(g).interest, 0));
       const grandTotal = round2(totalPrincipal + totalInterest);
       const avgRate = items.length ? round2(items.reduce((s, g) => s + Number(g.rate || 0), 0) / items.length) : 0;
 
       container.innerHTML = `
-        <!-- Gold & Crop Summary -->
         <div class="bg-gradient-to-br from-amber-600 to-amber-700 text-white rounded-2xl p-4 shadow-md mb-4">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
             <div>
               <div class="text-[11px] text-amber-100 font-medium uppercase">Grand Total Payable</div>
               <div class="text-2xl font-extrabold">${formatINR(grandTotal)}</div>
+              <div class="text-[10px] text-amber-100/90 mt-0.5">Auto-calculated till ${todayLabel}</div>
             </div>
-            <button onclick="openGoldLoanModal()" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 text-xs font-bold shadow-xs">
+            <button onclick="openGoldLoanModal()" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 text-xs font-bold shadow-xs shrink-0">
               + Add Entry
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-white/20 text-xs">
             <div><span class="text-amber-100 block text-[10px]">Principal</span><span class="font-bold">${formatINR(totalPrincipal)}</span></div>
-            <div><span class="text-amber-100 block text-[10px]">Annual Int.</span><span class="font-bold">${formatINR(totalInterest)}</span></div>
+            <div><span class="text-amber-100 block text-[10px]">Accrued Int.</span><span class="font-bold">${formatINR(totalInterest)}</span></div>
             <div><span class="text-amber-100 block text-[10px]">Avg Rate</span><span class="font-bold">${avgRate}%</span></div>
           </div>
         </div>
 
-        <!-- Gold & Crop List -->
         <div class="space-y-2.5">
           ${items.length === 0 ? `
             <div class="bg-white rounded-2xl border border-slate-200/80 p-7 text-center text-slate-400">
               <i data-lucide="coins" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
               <p class="text-xs font-semibold text-slate-600">No Gold or Crop loans added yet</p>
-              <p class="text-[11px] mt-1">Tap "+ Add Entry" above to calculate interest & total payable automatically.</p>
+              <p class="text-[11px] mt-1">Tap "+ Add Entry" above to auto-calculate interest from entry date to today.</p>
             </div>
           ` : items.map(g => {
-            const interest = round2((Number(g.principal || 0) * Number(g.rate || 0)) / 100);
-            const total = round2(Number(g.principal || 0) + interest);
+            const calc = getGoldLoanCalc(g);
+            const interest = calc.interest;
+            const total = calc.total;
             return `
               <div onclick="openGoldLoanModal('${g.id}')" class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs cursor-pointer hover:border-amber-300 transition">
                 <div class="flex items-start justify-between gap-2 mb-2">
-                  <div>
-                    <div class="text-sm font-bold text-slate-900">${escapeHtml(g.source)}</div>
-                    <div class="text-[11px] text-slate-400">${g.date ? formatShortDate(g.date) : 'No date set'}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(g.source)}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="text-[11px] text-slate-400">${g.date ? formatShortDate(g.date) : 'No entry date'}</span>
+                      ${calc.hasDate
+                        ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${calc.isFuture ? 'bg-slate-100 text-slate-500' : 'bg-sky-50 text-sky-700'}">${escapeHtml(calc.durationLabel)}</span>`
+                        : `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700">Set date for int.</span>`
+                      }
+                    </div>
                   </div>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700">${g.rate}% p.a.</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 shrink-0">${g.rate}% p.a.</span>
                 </div>
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-xs">
                   <div><span class="text-[10px] text-slate-400 block">Principal</span><span class="font-bold text-slate-800">${formatINR(g.principal)}</span></div>
-                  <div><span class="text-[10px] text-slate-400 block">Interest</span><span class="font-bold text-amber-700">${formatINR(interest)}</span></div>
+                  <div><span class="text-[10px] text-slate-400 block">Interest (${calc.days}d)</span><span class="font-bold text-amber-700">${formatINR(interest)}</span></div>
                   <div class="text-right"><span class="text-[10px] text-slate-400 block">Total</span><span class="font-extrabold text-slate-900">${formatINR(total)}</span></div>
                 </div>
               </div>
@@ -1500,19 +1658,18 @@
     // ------------------- TAB 5: TOOLS (LOCAL MOBILE EXCEL SYNC & SETTINGS) -------------------
     function renderToolsTab(container) {
       const yearStr = state.selectedMonthKey.slice(0, 4);
-      const supportsDirectFile = typeof window.showSaveFilePicker === 'function';
+      const fileName = `Financial_${yearStr}_Tracker.xlsx`;
+      const inCrossOriginPreview = isCrossOriginSubframe();
+      const supportsSavePicker = typeof window.showSaveFilePicker === 'function';
+      const supportsOpenPicker = typeof window.showOpenFilePicker === 'function';
+      const supportsDirPicker = typeof window.showDirectoryPicker === 'function';
       const supportsShare = typeof navigator.share === 'function';
       const isEmbeddedPreview = window.self !== window.top;
       const isLocalFile = window.location.protocol === 'file:';
+      const hasLinkedTarget = Boolean(state.linkedFileHandle || state.linkedDirHandle);
       const lastSyncText = state.settings.lastExcelSync
-        ? `Last local export: ${new Date(state.settings.lastExcelSync).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`
-        : 'Not exported to local Excel yet';
-      const odCfg = state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG;
-      const odConnected = Boolean(state.oneDrive.account);
-      const odLastSyncText = odCfg.lastSync
-        ? `Last OneDrive sync: ${new Date(odCfg.lastSync).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`
-        : 'Not synced to OneDrive yet';
-      const odPathPreview = `${(odCfg.folder || 'FinTrack').replace(/^\/+|\/+$/g, '')}/Financial_${yearStr}_Tracker.xlsx`;
+        ? `Last Excel update: ${new Date(state.settings.lastExcelSync).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`
+        : 'Not saved to Excel yet';
 
       container.innerHTML = `
         <!-- Install on Mobile Home Screen -->
@@ -1558,7 +1715,7 @@
           </div>
         </section>
 
-        <!-- Local Mobile Excel Save / Update Hub -->
+        <!-- Local Mobile Excel Same-File Update Hub -->
         <section class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-3">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -1566,7 +1723,7 @@
                 <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="text-sm font-bold text-slate-900">Update Mobile Excel (.xlsx)</h3>
+                <h3 class="text-sm font-bold text-slate-900">Update Local Excel (.xlsx)</h3>
                 <p class="text-[11px] text-slate-500">${escapeHtml(lastSyncText)}</p>
               </div>
             </div>
@@ -1576,117 +1733,81 @@
             }
           </div>
 
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Exports your complete <b>Financial_${yearStr}.xlsx</b> with <b>Balance sheet ${yearStr}</b>, individual <b>Jan–Dec</b> sheets, <b>Loans</b>, and <b>Gold & Crop Loans</b> directly to your phone.
-          </p>
+          ${hasLinkedTarget ? `
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                  ${state.linkedDirHandle ? 'Linked Folder (Same-File Overwrite)' : 'Linked File (Same-File Overwrite)'}
+                </span>
+                <button onclick="unlinkLocalExcelTarget()" class="text-[11px] font-semibold text-rose-600 hover:underline">Change / Unlink</button>
+              </div>
+              <div class="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5">
+                <i data-lucide="${state.linkedDirHandle ? 'folder-check' : 'file-check-2'}" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                <span class="truncate">${state.linkedDirHandle ? `${escapeHtml(state.linkedDirHandle.name)} / ${escapeHtml(fileName)}` : escapeHtml(state.linkedFileHandle.name)}</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-emerald-200/70">
+                <div>
+                  <div class="text-xs font-bold text-emerald-950">Auto-Save on Every Change</div>
+                  <div class="text-[10px] text-emerald-800/90">Automatically updates this .xlsx whenever you save</div>
+                </div>
+                <button onclick="toggleAutoSaveExcel()" class="w-11 h-6 rounded-full transition relative shrink-0 ${state.settings.autoSaveExcel ? 'bg-emerald-600' : 'bg-slate-300'}">
+                  <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${state.settings.autoSaveExcel ? 'translate-x-5' : ''}"></span>
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
+              ${inCrossOriginPreview
+                ? `You are viewing this inside an embedded preview where browsers block direct folder linking. Tap <b>Download .xlsx Copy</b> to test here, or open your <b>GitHub Pages https:// link</b> to enable 1-tap folder linking &amp; automatic same-file updates.`
+                : (supportsSavePicker || supportsOpenPicker || supportsDirPicker)
+                  ? `Pick a <b>specific folder or existing .xlsx file</b> once below. Once linked, every save automatically updates that exact file in place without creating duplicates.`
+                  : `Your browser does not support direct in-place folder overwriting. Use <b>Share .xlsx</b> to save/replace your file in Files or OneDrive.`
+              }
+            </div>
+          `}
 
-          <div class="grid ${supportsShare ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
-            <button onclick="exportToExcel()" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>${state.linkedFileHandle ? 'Overwrite Linked .xlsx' : 'Save Local .xlsx'}</span>
-            </button>
+          <button onclick="exportToExcel()" class="w-full py-3 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+            <i data-lucide="${hasLinkedTarget ? 'save' : (supportsSavePicker && !inCrossOriginPreview) ? 'folder-plus' : 'download'}" class="w-4 h-4"></i>
+            <span>${hasLinkedTarget ? 'Update Same .xlsx File' : (supportsSavePicker && !inCrossOriginPreview ? 'Pick Folder / File & Save .xlsx' : 'Download .xlsx Copy')}</span>
+          </button>
+
+          ${(supportsDirPicker || supportsOpenPicker || supportsSavePicker) ? `
+            <div class="grid grid-cols-2 gap-2">
+              ${supportsDirPicker ? `
+                <button onclick="pickFolderForExcel()" class="py-2 px-2.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold hover:bg-slate-200 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="folder-open" class="w-3.5 h-3.5 text-emerald-700"></i>
+                  <span>Pick Folder</span>
+                </button>
+              ` : ''}
+              ${supportsOpenPicker ? `
+                <button onclick="linkExistingExcelFile()" class="py-2 px-2.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold hover:bg-slate-200 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="link" class="w-3.5 h-3.5 text-emerald-700"></i>
+                  <span>Link Existing .xlsx</span>
+                </button>
+              ` : ''}
+              ${supportsSavePicker ? `
+                <button onclick="linkNewExcelLocation()" class="${(supportsDirPicker && supportsOpenPicker) ? 'col-span-2' : ''} py-2 px-2.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold hover:bg-slate-200 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-sky-700"></i>
+                  <span>Create in New Location</span>
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="grid ${(supportsShare && hasLinkedTarget) ? 'grid-cols-2' : 'grid-cols-1'} gap-2 pt-1 border-t border-slate-100">
+            ${hasLinkedTarget ? `
+              <button onclick="loadFromLinkedExcelFile()" class="py-2 px-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-100 transition flex items-center justify-center gap-1.5">
+                <i data-lucide="refresh-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reload Linked .xlsx</span>
+              </button>
+            ` : ''}
             ${supportsShare ? `
-              <button onclick="shareExcelFile()" class="py-2.5 px-3 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-sm hover:bg-sky-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-                <i data-lucide="share-2" class="w-4 h-4"></i>
-                <span>Share to OneDrive App</span>
+              <button onclick="shareExcelFile()" class="py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-xs hover:bg-sky-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Share .xlsx (OneDrive / Files)</span>
               </button>
             ` : ''}
           </div>
-
-          ${supportsDirectFile ? `
-            <button onclick="linkLocalExcelFile()" class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition flex items-center justify-center gap-1.5">
-              <i data-lucide="link" class="w-3.5 h-3.5"></i>
-              <span>${state.linkedFileHandle ? `Linked: ${escapeHtml(state.linkedFileHandle.name)} (Change)` : 'Link a Local .xlsx File for 1-Tap Overwrite'}</span>
-            </button>
-          ` : ''}
-        </section>
-
-        <!-- Microsoft OneDrive Cloud Sync Hub -->
-        <section class="bg-gradient-to-br from-sky-50 to-blue-50/70 rounded-2xl border border-sky-200/80 p-4 shadow-xs space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <i data-lucide="cloud" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-sm font-bold text-slate-900">Microsoft OneDrive Sync</h3>
-                <p class="text-[11px] text-slate-600 truncate">
-                  ${odConnected
-                    ? escapeHtml(state.oneDrive.account.username || odCfg.accountEmail || 'Connected')
-                    : 'Auto-backup & sync your .xlsx in OneDrive'}
-                </p>
-              </div>
-            </div>
-            ${odConnected
-              ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${state.oneDrive.syncing ? 'bg-sky-600 text-white' : state.oneDrive.dirty ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} shrink-0">${state.oneDrive.syncing ? 'Syncing...' : state.oneDrive.dirty ? 'Pending' : 'Connected ✓'}</span>`
-              : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-sky-800 border border-sky-200 shrink-0">${odCfg.clientId ? 'Sign In Ready' : 'Cloud Backup'}</span>`
-            }
-          </div>
-
-          ${odConnected ? `
-            <div class="bg-white/80 rounded-xl border border-sky-100 px-3 py-2 space-y-1 text-[11px] text-slate-600">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-slate-500">OneDrive File:</span>
-                <span class="font-semibold text-slate-800 truncate">${escapeHtml(odPathPreview)}</span>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-slate-500">Status:</span>
-                <span class="font-semibold text-sky-800">${escapeHtml(odLastSyncText)}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between py-1.5 px-1">
-              <div>
-                <div class="text-xs font-semibold text-slate-800">Auto-Sync to OneDrive</div>
-                <div class="text-[11px] text-slate-500">Automatically uploads .xlsx whenever you edit data</div>
-              </div>
-              <button onclick="toggleOneDriveAutoSync()" class="w-11 h-6 rounded-full transition relative ${odCfg.autoSync ? 'bg-sky-600' : 'bg-slate-300'}">
-                <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${odCfg.autoSync ? 'translate-x-5' : ''}"></span>
-              </button>
-            </div>
-
-            <button onclick="syncBothLocalAndOneDrive()" ${state.oneDrive.syncing ? 'disabled' : ''} class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5 disabled:opacity-60">
-              <i data-lucide="refresh-cw" class="w-4 h-4 ${state.oneDrive.syncing ? 'animate-spin' : ''}"></i>
-              <span>Save Both (Local .xlsx + OneDrive)</span>
-            </button>
-
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="uploadToOneDrive(false)" ${state.oneDrive.syncing ? 'disabled' : ''} class="py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-xs hover:bg-sky-700 transition flex items-center justify-center gap-1.5 disabled:opacity-60">
-                <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-                <span>Upload OneDrive</span>
-              </button>
-              <button onclick="downloadFromOneDrive()" ${state.oneDrive.syncing ? 'disabled' : ''} class="py-2 px-3 rounded-xl bg-white border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-50 transition flex items-center justify-center gap-1.5 disabled:opacity-60">
-                <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
-                <span>Pull OneDrive</span>
-              </button>
-            </div>
-
-            <div class="flex items-center justify-between pt-1 text-[11px]">
-              <button onclick="openOneDriveSetupModal()" class="font-semibold text-sky-700 hover:underline">Folder & Setup</button>
-              <button onclick="signOutOneDrive()" class="font-semibold text-rose-600 hover:underline">Disconnect OneDrive</button>
-            </div>
-          ` : `
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Keep your data in <b>Local Phone Storage</b> AND automatically sync <b>${escapeHtml(odPathPreview)}</b> to your personal <b>OneDrive</b> so you can also open it in Excel on your laptop or phone.
-            </p>
-            <div class="grid grid-cols-2 gap-2">
-              ${odCfg.clientId ? `
-                <button onclick="signInOneDrive()" class="py-2.5 px-3 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-sm hover:bg-sky-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="log-in" class="w-4 h-4"></i>
-                  <span>Sign In OneDrive</span>
-                </button>
-              ` : `
-                <button onclick="openOneDriveSetupModal()" class="py-2.5 px-3 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-sm hover:bg-sky-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="cloud-cog" class="w-4 h-4"></i>
-                  <span>Connect OneDrive</span>
-                </button>
-              `}
-              <button onclick="${odCfg.clientId ? 'openOneDriveSetupModal()' : 'shareExcelFile()'}" class="py-2.5 px-3 rounded-xl bg-white border border-sky-200 text-sky-800 text-xs font-bold shadow-xs hover:bg-sky-50 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
-                <i data-lucide="${odCfg.clientId ? 'settings' : 'share-2'}" class="w-4 h-4"></i>
-                <span>${odCfg.clientId ? 'Edit Setup' : 'Quick Share .xlsx'}</span>
-              </button>
-            </div>
-          `}
         </section>
 
         <!-- Import / Load From Mobile Excel -->
@@ -1780,7 +1901,7 @@
           </button>
 
           <button onclick="openResetConfirmModal()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 transition">
-            Clear All Data (Fresh Jan 2027 Start)
+            Clear All Data (Fresh Start)
           </button>
         </section>
       `;
@@ -1794,32 +1915,42 @@
       const accOptions = accounts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
 
       const accSel = document.getElementById('tx-account');
-      const prevAcc = accSel.value;
-      accSel.innerHTML = accOptions;
-      if (prevAcc && accounts.includes(prevAcc)) accSel.value = prevAcc;
+      if (accSel) {
+        const prevAcc = accSel.value;
+        accSel.innerHTML = accOptions;
+        if (prevAcc && accounts.includes(prevAcc)) accSel.value = prevAcc;
+      }
 
       const fromSel = document.getElementById('tx-from-account');
-      const prevFrom = fromSel.value;
-      fromSel.innerHTML = accOptions;
-      if (prevFrom && accounts.includes(prevFrom)) fromSel.value = prevFrom;
+      if (fromSel) {
+        const prevFrom = fromSel.value;
+        fromSel.innerHTML = accOptions;
+        if (prevFrom && accounts.includes(prevFrom)) fromSel.value = prevFrom;
+      }
 
       const toSel = document.getElementById('tx-to-account');
-      const prevTo = toSel.value;
-      toSel.innerHTML = accOptions;
-      if (prevTo && accounts.includes(prevTo)) toSel.value = prevTo;
-      else toSel.value = accounts.find(a => isCCAccount(a)) || accounts[1] || accounts[0] || '';
+      if (toSel) {
+        const prevTo = toSel.value;
+        toSel.innerHTML = accOptions;
+        if (prevTo && accounts.includes(prevTo)) toSel.value = prevTo;
+        else toSel.value = accounts.find(a => isCCAccount(a)) || accounts[1] || accounts[0] || '';
+      }
 
       const reqs = getRequirements();
       const reqSel = document.getElementById('tx-requirement');
-      const prevReq = reqSel.value;
-      reqSel.innerHTML = reqs.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-      if (prevReq && reqs.includes(prevReq)) reqSel.value = prevReq;
+      if (reqSel) {
+        const prevReq = reqSel.value;
+        reqSel.innerHTML = reqs.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+        if (prevReq && reqs.includes(prevReq)) reqSel.value = prevReq;
+      }
 
       const catSelect = document.getElementById('tx-category');
-      const prevVal = catSelect.value;
-      const allCats = getAllCategories();
-      catSelect.innerHTML = allCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (prevVal && allCats.includes(prevVal)) catSelect.value = prevVal;
+      if (catSelect) {
+        const prevVal = catSelect.value;
+        const allCats = getAllCategories();
+        catSelect.innerHTML = allCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (prevVal && allCats.includes(prevVal)) catSelect.value = prevVal;
+      }
 
       syncStaticHeadings();
     }
@@ -1897,7 +2028,7 @@
       }
 
       modal.classList.remove('hidden');
-      lucide.createIcons();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     };
 
     window.closeTxModal = function() {
@@ -1948,9 +2079,9 @@
           category: transferCat,
           createdAt: now + 1
         };
-        await saveTransaction(debitTx);
-        await saveTransaction(creditTx);
-        showToast('Transfer recorded (2 entries)');
+        await saveTransaction(debitTx, { deferExcelSync: true });
+        const synced = await saveTransaction(creditTx);
+        showToast(synced ? 'Transfer saved & Excel updated!' : 'Transfer recorded (2 entries)');
       } else {
         const account = document.getElementById('tx-account').value;
         const category = document.getElementById('tx-category').value;
@@ -1966,8 +2097,9 @@
           category,
           createdAt: Date.now()
         };
-        await saveTransaction(tx);
-        showToast(state.editingTxId ? 'Transaction updated' : 'Transaction saved');
+        const synced = await saveTransaction(tx);
+        const baseMsg = state.editingTxId ? 'Transaction updated' : 'Transaction saved';
+        showToast(synced ? `${baseMsg} & Excel updated!` : baseMsg);
       }
 
       closeTxModal();
@@ -1975,19 +2107,20 @@
 
     window.confirmDeleteCurrentTx = async function() {
       if (!state.editingTxId) return;
-      await deleteTransaction(state.editingTxId);
-      showToast('Transaction deleted', 'info');
+      const synced = await deleteTransaction(state.editingTxId);
+      showToast(synced ? 'Deleted & Excel updated!' : 'Transaction deleted', 'info');
+      closeCustomModal();
       closeTxModal();
     };
 
     // =========================================================================
-    // 8. CUSTOM MODALS (Balances, Budgets, Personal Loans, Gold Loans)
+    // 8. CUSTOM MODALS (Balances, Accounts, Requirements, Headings, Budgets, Loans)
     // =========================================================================
     function openCustomModal(title, bodyHTML) {
       document.getElementById('custom-modal-title').textContent = title;
       document.getElementById('custom-modal-body').innerHTML = bodyHTML;
       document.getElementById('custom-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
     window.closeCustomModal = function() {
@@ -2020,13 +2153,13 @@
         });
         if (!state.settings.initialBalancesByMonth) state.settings.initialBalancesByMonth = {};
         state.settings.initialBalancesByMonth[state.selectedMonthKey] = map;
-        await saveSettingsToStore();
-        showToast('Initial balances updated');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? 'Balances saved & Excel updated!' : 'Initial balances updated');
         closeCustomModal();
       });
     };
 
-    window.openSingleAccountBalanceModal = function(idx) {
+    window.openSingleAccountBalanceModal = function() {
       openInitialBalancesModal();
     };
 
@@ -2134,8 +2267,8 @@
         }
         state.settings.accounts = [...currentAccs, name];
         if (isCC) state.settings.ccAccounts = [...getCCAccounts(), name];
-        await saveSettingsToStore();
-        showToast(`Added account "${name}"`);
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Added "${name}" & Excel updated!` : `Added account "${name}"`);
         openManageAccountsModal();
       });
     };
@@ -2196,8 +2329,8 @@
         else ccSet.delete(newName);
         state.settings.ccAccounts = Array.from(ccSet);
 
-        await saveSettingsToStore();
-        showToast('Account updated');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? 'Account updated & Excel synced!' : 'Account updated');
         openManageAccountsModal();
       });
     };
@@ -2208,8 +2341,8 @@
       if (!name) return;
       const fallback = document.getElementById('del-acc-fallback')?.value || '';
       if (deleteAccount(name, fallback)) {
-        await saveSettingsToStore();
-        showToast(`Deleted "${name}"`, 'info');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Deleted "${name}" & Excel updated!` : `Deleted "${name}"`, 'info');
         openManageAccountsModal();
       }
     };
@@ -2294,8 +2427,8 @@
           return;
         }
         state.settings.requirements = [...currentReqs, name];
-        await saveSettingsToStore();
-        showToast(`Added "${name}"`);
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Added "${name}" & Excel updated!` : `Added "${name}"`);
         openManageRequirementsModal();
       });
     };
@@ -2344,8 +2477,8 @@
         e.preventDefault();
         const newName = document.getElementById('edit-req-name').value.trim();
         if (!renameRequirement(req, newName)) return;
-        await saveSettingsToStore();
-        showToast('Updated successfully');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? 'Updated & Excel synced!' : 'Updated successfully');
         openManageRequirementsModal();
       });
     };
@@ -2356,8 +2489,8 @@
       if (!name) return;
       const fallback = document.getElementById('del-req-fallback')?.value || '';
       if (deleteRequirement(name, fallback)) {
-        await saveSettingsToStore();
-        showToast(`Deleted "${name}"`, 'info');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Deleted "${name}" & Excel updated!` : `Deleted "${name}"`, 'info');
         openManageRequirementsModal();
       }
     };
@@ -2406,8 +2539,8 @@
           if (key) updated[key] = val || DEFAULT_HEADINGS[key];
         });
         state.settings.headings = updated;
-        await saveSettingsToStore();
-        showToast('Headings updated!');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? 'Headings saved & Excel updated!' : 'Headings updated!');
         closeCustomModal();
       });
     };
@@ -2419,7 +2552,7 @@
       openManageHeadingsModal();
     };
 
-    // Safely rename a budget section across settings, per-month overrides, and existing transactions
+    // ------------------- MANAGE BUDGET SECTIONS -------------------
     function renameBudgetSection(oldName, newName) {
       const cleanNew = newName.trim();
       if (!cleanNew || cleanNew.toLowerCase() === 'none') {
@@ -2455,7 +2588,6 @@
       return true;
     }
 
-    // Safely remove a budget section (existing transactions move to 'None')
     function deleteBudgetSection(name) {
       const cats = getBudgetCategories();
       if (cats.length <= 1) {
@@ -2474,7 +2606,6 @@
       return true;
     }
 
-    // Edit single budget section (amount for this month or default, rename, or delete)
     window.openEditBudgetModalByIndex = function(idx) {
       const cats = getBudgetCategories();
       const category = cats[idx];
@@ -2548,8 +2679,9 @@
           state.settings.budgetsByMonth[mKey][newName] = newAmt;
         }
 
-        await saveSettingsToStore();
-        showToast(scope === 'default' ? 'Updated default budget' : `Updated for ${monthLabel}`);
+        const synced = await saveSettingsToStore();
+        const msg = scope === 'default' ? 'Updated default budget' : `Updated for ${monthLabel}`;
+        showToast(synced ? `${msg} & Excel updated!` : msg);
         closeCustomModal();
       });
     };
@@ -2564,18 +2696,17 @@
       const name = cats[idx];
       if (!name) return;
       if (deleteBudgetSection(name)) {
-        await saveSettingsToStore();
-        showToast(`Deleted "${name}"`, 'info');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Deleted "${name}" & Excel updated!` : `Deleted "${name}"`, 'info');
         closeCustomModal();
       }
     };
 
-    // Fast Bulk Monthly Budget Editor (for regular monthly updates)
     window.openBulkBudgetModal = function() {
       const mKey = state.selectedMonthKey;
       const monthLabel = formatMonthLabel(mKey);
       const cats = getBudgetCategories();
-      const canCopyPrev = mKey > '2027-01';
+      const canCopyPrev = mKey > '2000-01';
       const initialTotal = round2(cats.reduce((s, c) => s + getMonthlyBudget(c, mKey), 0));
 
       openCustomModal(`Edit Budgets (${monthLabel})`, `
@@ -2663,23 +2794,21 @@
         if (state.settings.budgetsByMonth?.[mKey]) {
           delete state.settings.budgetsByMonth[mKey];
         }
-        await saveSettingsToStore();
-        showToast('Updated default monthly budgets');
+        const synced = await saveSettingsToStore();
+        showToast(synced ? 'Default budgets saved & Excel updated!' : 'Updated default monthly budgets');
       } else {
         if (!state.settings.budgetsByMonth) state.settings.budgetsByMonth = {};
         state.settings.budgetsByMonth[mKey] = map;
-        await saveSettingsToStore();
-        showToast(`Saved budgets for ${formatMonthLabel(mKey)}`);
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Saved ${formatMonthLabel(mKey)} & Excel updated!` : `Saved budgets for ${formatMonthLabel(mKey)}`);
       }
       closeCustomModal();
     };
 
-    // Manage Budget Sections Modal (Add / Rename / Delete Sections)
     window.openManageSectionsModal = function() {
       const cats = getBudgetCategories();
       openCustomModal('Manage Budget Sections', `
         <div class="space-y-4">
-          <!-- Add New Section Form -->
           <form id="add-section-form" class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 space-y-2.5">
             <div class="text-xs font-bold text-emerald-900">Add New Budget Section</div>
             <div class="grid grid-cols-3 gap-2">
@@ -2691,7 +2820,6 @@
             </button>
           </form>
 
-          <!-- Existing Sections List -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700">Your Sections (${cats.length})</span>
@@ -2727,28 +2855,45 @@
         }
         state.settings.categories = [...currentCats, name];
         state.settings.budgets[name] = amt;
-        await saveSettingsToStore();
-        showToast(`Added "${name}"`);
+        const synced = await saveSettingsToStore();
+        showToast(synced ? `Added "${name}" & Excel updated!` : `Added "${name}"`);
         openManageSectionsModal();
       });
     };
 
+    // ------------------- LOANS MODALS -------------------
     window.openPersonalLoanModal = function(loanId = null) {
       const existing = loanId ? state.loans.find(l => l.id === loanId) : null;
+      const endDateForCalc = (existing?.settled && existing?.settledDate) ? existing.settledDate : '';
       openCustomModal(existing ? 'Edit Personal Loan' : 'Add Personal Loan', `
         <form id="loan-form" class="space-y-3">
+          <input type="hidden" id="loan-settled-date" value="${escapeHtml(endDateForCalc)}" />
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Person / Entity Name</label>
             <input type="text" id="loan-name" value="${escapeHtml(existing?.name || '')}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹)</label>
-              <input type="number" step="0.01" id="loan-amount" value="${existing?.amount ?? ''}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Principal Amount (₹)</label>
+              <input type="number" step="0.01" id="loan-amount" value="${existing?.amount ?? ''}" oninput="updatePersonalLoanPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-              <input type="date" id="loan-date" value="${existing?.date || getTodayISO()}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Annual Rate (% p.a.)</label>
+              <input type="number" step="0.01" min="0" id="loan-rate" value="${existing?.rate ?? 0}" oninput="updatePersonalLoanPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Entry Date</label>
+            <input type="date" id="loan-date" value="${existing?.date || getTodayISO()}" oninput="updatePersonalLoanPreview()" onchange="updatePersonalLoanPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div id="loan-interest-preview" class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-3 py-2.5 space-y-1 text-xs">
+            <div class="flex items-center justify-between text-[11px] text-amber-800">
+              <span>Duration: <b id="loan-prev-days">0 days</b></span>
+              <span id="loan-prev-asof">Till ${formatShortDate(endDateForCalc || getTodayISO())}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-amber-900 font-medium">Accrued Int.: <b id="loan-prev-int">₹0</b></span>
+              <span class="text-amber-950 font-bold">Total: <b id="loan-prev-total">₹0</b></span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
@@ -2773,34 +2918,60 @@
         </form>
       `);
 
+      updatePersonalLoanPreview();
+
       document.getElementById('loan-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const loan = {
           id: existing?.id || generateId('loan'),
           name: document.getElementById('loan-name').value.trim(),
           amount: round2(document.getElementById('loan-amount').value),
+          rate: Math.max(0, round2(document.getElementById('loan-rate').value)),
           date: document.getElementById('loan-date').value,
           direction: document.getElementById('loan-dir').value,
           nature: document.getElementById('loan-nature').value,
-          settled: existing?.settled || false
+          settled: existing?.settled || false,
+          settledDate: existing?.settledDate || ''
         };
-        await saveLoan(loan);
-        showToast('Loan saved');
+        const synced = await saveLoan(loan);
+        showToast(synced ? 'Loan saved & Excel updated!' : 'Loan saved');
         closeCustomModal();
       });
     };
 
+    window.updatePersonalLoanPreview = function() {
+      const amtEl = document.getElementById('loan-amount');
+      const rateEl = document.getElementById('loan-rate');
+      const dateEl = document.getElementById('loan-date');
+      const settledDateEl = document.getElementById('loan-settled-date');
+      const daysEl = document.getElementById('loan-prev-days');
+      const intEl = document.getElementById('loan-prev-int');
+      const totEl = document.getElementById('loan-prev-total');
+      if (!amtEl || !rateEl || !intEl || !totEl) return;
+      const endDate = settledDateEl?.value || getTodayISO();
+      const calc = calculateLoanInterestByDate(amtEl.value || 0, rateEl.value || 0, dateEl?.value || '', endDate);
+      if (daysEl) daysEl.textContent = calc.durationLabel;
+      intEl.textContent = formatINR(calc.interest);
+      totEl.textContent = formatINR(calc.total);
+    };
+
     window.handleDeleteLoan = async function(id) {
-      await deleteLoan(id);
-      showToast('Loan deleted', 'info');
+      const synced = await deleteLoan(id);
+      showToast(synced ? 'Loan deleted & Excel updated!' : 'Loan deleted', 'info');
       closeCustomModal();
     };
 
     window.toggleLoanSettled = async function(id) {
       const loan = state.loans.find(l => l.id === id);
       if (!loan) return;
-      await saveLoan({ ...loan, settled: !loan.settled });
-      showToast(loan.settled ? 'Marked active' : 'Marked settled');
+      const nextSettled = !loan.settled;
+      const synced = await saveLoan({
+        ...loan,
+        settled: nextSettled,
+        settledDate: nextSettled ? getTodayISO() : ''
+      });
+      const label = nextSettled ? 'Marked settled' : 'Marked active';
+      showToast(synced ? `${label} & Excel updated!` : label);
     };
 
     window.openGoldLoanModal = function(goldId = null) {
@@ -2814,16 +2985,26 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Principal (₹)</label>
-              <input type="number" step="0.01" id="gold-principal" value="${existing?.principal ?? 0}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-500" />
+              <input type="number" step="0.01" id="gold-principal" value="${existing?.principal ?? ''}" oninput="updateGoldLoanPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Annual Rate (%)</label>
-              <input type="number" step="0.01" id="gold-rate" value="${existing?.rate ?? 8.75}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-500" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Annual Rate (% p.a.)</label>
+              <input type="number" step="0.01" min="0" id="gold-rate" value="${existing?.rate ?? 8.75}" oninput="updateGoldLoanPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-            <input type="date" id="gold-date" value="${existing?.date || ''}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Entry Date</label>
+            <input type="date" id="gold-date" value="${existing?.date || getTodayISO()}" oninput="updateGoldLoanPreview()" onchange="updateGoldLoanPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div id="gold-interest-preview" class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-3 py-2.5 space-y-1 text-xs">
+            <div class="flex items-center justify-between text-[11px] text-amber-800">
+              <span>Duration: <b id="gold-prev-days">0 days</b></span>
+              <span>Till ${formatShortDate(getTodayISO())}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-amber-900 font-medium">Accrued Int.: <b id="gold-prev-int">₹0</b></span>
+              <span class="text-amber-950 font-bold">Total: <b id="gold-prev-total">₹0</b></span>
+            </div>
           </div>
           <div class="flex gap-2 pt-2">
             ${existing ? `<button type="button" onclick="handleDeleteGoldLoan('${existing.id}')" class="px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-sm">Delete</button>` : ''}
@@ -2832,24 +3013,40 @@
         </form>
       `);
 
+      updateGoldLoanPreview();
+
       document.getElementById('gold-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const item = {
           id: existing?.id || generateId('gold'),
           source: document.getElementById('gold-source').value.trim(),
           principal: round2(document.getElementById('gold-principal').value),
-          rate: round2(document.getElementById('gold-rate').value),
+          rate: Math.max(0, round2(document.getElementById('gold-rate').value)),
           date: document.getElementById('gold-date').value
         };
-        await saveGoldLoan(item);
-        showToast('Gold/Crop loan saved');
+        const synced = await saveGoldLoan(item);
+        showToast(synced ? 'Gold/Crop loan saved & Excel updated!' : 'Gold/Crop loan saved');
         closeCustomModal();
       });
     };
 
+    window.updateGoldLoanPreview = function() {
+      const prinEl = document.getElementById('gold-principal');
+      const rateEl = document.getElementById('gold-rate');
+      const dateEl = document.getElementById('gold-date');
+      const daysEl = document.getElementById('gold-prev-days');
+      const intEl = document.getElementById('gold-prev-int');
+      const totEl = document.getElementById('gold-prev-total');
+      if (!prinEl || !rateEl || !intEl || !totEl) return;
+      const calc = calculateLoanInterestByDate(prinEl.value || 0, rateEl.value || 0, dateEl?.value || '', getTodayISO());
+      if (daysEl) daysEl.textContent = calc.durationLabel;
+      intEl.textContent = formatINR(calc.interest);
+      totEl.textContent = formatINR(calc.total);
+    };
+
     window.handleDeleteGoldLoan = async function(id) {
-      await deleteGoldLoan(id);
-      showToast('Entry deleted', 'info');
+      const synced = await deleteGoldLoan(id);
+      showToast(synced ? 'Entry deleted & Excel updated!' : 'Entry deleted', 'info');
       closeCustomModal();
     };
 
@@ -2857,7 +3054,7 @@
       openCustomModal('Reset All Data?', `
         <div class="space-y-4">
           <p class="text-xs text-slate-600 leading-relaxed">
-            This will clear all local transactions, loans, and reset opening balances back to <b>₹0</b> for a clean <b>Jan 1, 2027</b> start. Make sure you have exported an Excel backup if needed.
+            This will clear all local transactions, loans, and reset opening balances back to <b>₹0</b> for a clean start. Make sure you have exported an Excel backup if needed.
           </p>
           <div class="flex gap-2">
             <button onclick="closeCustomModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
@@ -2868,10 +3065,34 @@
     };
 
     window.confirmResetAllData = function() {
-      const preservedOneDrive = {
-        ...(state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG),
-        lastSync: null
+      state.transactions = [];
+      state.loans = [];
+      state.goldLoans = [];
+      state.selectedMonthKey = getCurrentMonthKey();
+      state.settings = {
+        accounts: [...DEFAULT_ACCOUNTS],
+        ccAccounts: [...DEFAULT_CC_ACCOUNTS],
+        requirements: [...DEFAULT_REQUIREMENTS],
+        categories: [...DEFAULT_CATEGORIES],
+        headings: { ...DEFAULT_HEADINGS },
+        budgets: { ...DEFAULT_BUDGETS },
+        budgetsByMonth: {},
+        initialBalancesByMonth: {},
+        autoCarryForward: true,
+        autoSaveExcel: true,
+        lastExcelSync: null
       };
+      state.excelDirty = false;
+      refreshMonthSelectorOptions();
+      populateTxDropdowns();
+      syncStaticHeadings();
+      saveLocalState(false);
+      closeCustomModal();
+      renderApp();
+      showToast('App reset for a fresh start', 'info');
+    };
+
+    window.confirmResetAllData = function() {
       state.transactions = [];
       state.loans = [];
       state.goldLoans = [];
@@ -2886,29 +3107,252 @@
         budgetsByMonth: {},
         initialBalancesByMonth: { '2027-01': { ...DEFAULT_INITIAL_BALANCES } },
         autoCarryForward: true,
-        lastExcelSync: null,
-        oneDrive: preservedOneDrive
+        autoSaveExcel: true,
+        lastExcelSync: null
       };
       state.excelDirty = false;
-      state.oneDrive.dirty = false;
       const sel = document.getElementById('month-year-select');
       if (sel) sel.value = '2027-01';
       populateTxDropdowns();
       syncStaticHeadings();
-      saveLocalState(false, false);
+      saveLocalState(false);
       closeCustomModal();
       renderApp();
       showToast('App reset for fresh Jan 2027 start', 'info');
     };
 
     // =========================================================================
-    // 9. LOCAL MOBILE EXCEL SYNC, IMPORT & EXPORT (SheetJS)
+    // 9. LOCAL MOBILE EXCEL SYNC, IMPORT & EXPORT (SheetJS + Persistent File Handle)
     // =========================================================================
+    function openHandleDB() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(HANDLE_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(HANDLE_STORE_NAME)) {
+            db.createObjectStore(HANDLE_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function persistFileTarget(type, handle) {
+      try {
+        const db = await openHandleDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+          tx.objectStore(HANDLE_STORE_NAME).put({ type, handle, name: handle.name }, 'excelTarget');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        console.warn('Could not persist handle in IndexedDB:', err);
+      }
+    }
+
+    async function clearSavedFileTarget() {
+      try {
+        const db = await openHandleDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+          tx.objectStore(HANDLE_STORE_NAME).delete('excelTarget');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {
+        // Ignore IndexedDB cleanup errors
+      }
+    }
+
+    async function restoreSavedFileHandle() {
+      try {
+        const db = await openHandleDB();
+        const saved = await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readonly');
+          const req = tx.objectStore(HANDLE_STORE_NAME).get('excelTarget');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (saved && saved.handle) {
+          if (saved.type === 'dir') {
+            state.linkedDirHandle = saved.handle;
+            state.linkedFileHandle = null;
+          } else {
+            state.linkedFileHandle = saved.handle;
+            state.linkedDirHandle = null;
+          }
+          state.linkedTargetName = saved.name || saved.handle.name || '';
+          if (typeof saved.handle.queryPermission === 'function') {
+            try {
+              state.linkedPermissionState = await saved.handle.queryPermission({ mode: 'readwrite' });
+            } catch (_) {
+              state.linkedPermissionState = 'prompt';
+            }
+          }
+          updateSyncBadge();
+          renderApp();
+        }
+      } catch (_) {
+        // Ignore if IndexedDB is blocked
+      }
+    }
+
+    async function verifyHandlePermission(handle, mode = 'readwrite') {
+      const opts = { mode };
+      try {
+        // If we already know permission is 'prompt', request immediately to preserve user gesture activation
+        if (state.linkedPermissionState === 'prompt' && typeof handle.requestPermission === 'function') {
+          const requested = await handle.requestPermission(opts);
+          state.linkedPermissionState = requested;
+          return requested === 'granted';
+        }
+        if (typeof handle.queryPermission === 'function') {
+          const current = await handle.queryPermission(opts);
+          state.linkedPermissionState = current;
+          if (current === 'granted') return true;
+        }
+        if (typeof handle.requestPermission === 'function') {
+          const requested = await handle.requestPermission(opts);
+          state.linkedPermissionState = requested;
+          return requested === 'granted';
+        }
+      } catch (err) {
+        console.warn('Permission request could not complete:', err);
+      }
+      return false;
+    }
+
+    window.reconnectLinkedExcel = async function() {
+      const handle = state.linkedDirHandle || state.linkedFileHandle;
+      if (!handle) {
+        openQuickSyncModal();
+        return;
+      }
+      const granted = await verifyHandlePermission(handle, 'readwrite');
+      if (!granted) {
+        showToast('Permission denied — please tap Allow so Excel can auto-save', 'error');
+        return;
+      }
+      if (state.excelDirty) {
+        await exportToExcel();
+      } else {
+        updateSyncBadge();
+        renderApp();
+        showToast(`Auto-Save reconnected to ${state.linkedTargetName || 'Excel'}!`);
+      }
+    };
+
+    // Automatically overwrites the linked local .xlsx file/folder whenever data changes
+    function scheduleLockedExcelRetry() {
+      if (state.lockRetryTimer) return;
+      state.lockRetryTimer = setInterval(async () => {
+        if (!state.excelLockPending || !state.excelDirty || state.excelSyncInProgress) {
+          if (!state.excelLockPending && state.lockRetryTimer) {
+            clearInterval(state.lockRetryTimer);
+            state.lockRetryTimer = null;
+          }
+          return;
+        }
+        const handle = state.linkedDirHandle || state.linkedFileHandle;
+        if (!handle || typeof handle.queryPermission !== 'function') return;
+        try {
+          const perm = await handle.queryPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            const ok = await autoSaveLinkedExcel({ silent: true });
+            if (ok) {
+              showToast('Excel closed — pending changes synced automatically!');
+            }
+          }
+        } catch (_) {
+          // Still locked or unavailable; will retry on next tick or window focus
+        }
+      }, 5000);
+    }
+
+    function clearLockedExcelRetry() {
+      state.excelLockPending = false;
+      if (state.lockRetryTimer) {
+        clearInterval(state.lockRetryTimer);
+        state.lockRetryTimer = null;
+      }
+    }
+
+    async function autoSaveLinkedExcel(options = {}) {
+      const silent = Boolean(options.silent);
+      if (!state.settings.autoSaveExcel) return false;
+      const targetHandle = state.linkedDirHandle || state.linkedFileHandle;
+      if (!targetHandle) return false;
+
+      if (state.excelSyncInProgress) {
+        state.excelSyncQueued = true;
+        return false;
+      }
+
+      state.excelSyncInProgress = true;
+      updateSyncBadge();
+
+      let synced = false;
+      try {
+        // Request/verify permission FIRST while user-gesture activation is fresh
+        const granted = silent
+          ? (typeof targetHandle.queryPermission === 'function' && (await targetHandle.queryPermission({ mode: 'readwrite' })) === 'granted')
+          : await verifyHandlePermission(targetHandle, 'readwrite');
+
+        if (!granted) {
+          if (!silent) showToast('Saved in app — tap "Reconnect" to resume Excel auto-save', 'info');
+          return false;
+        }
+
+        const { wb, fileName } = buildExcelWorkbook();
+
+        if (state.linkedDirHandle) {
+          const targetFileHandle = await state.linkedDirHandle.getFileHandle(fileName, { create: true });
+          await writeWorkbookToHandle(targetFileHandle, wb);
+          synced = true;
+        } else if (state.linkedFileHandle) {
+          await writeWorkbookToHandle(state.linkedFileHandle, wb);
+          synced = true;
+        }
+
+        if (synced) {
+          clearLockedExcelRetry();
+          state.excelDirty = false;
+          state.settings.lastExcelSync = new Date().toISOString();
+          saveLocalState(false);
+        }
+      } catch (err) {
+        console.warn('Auto-save to linked Excel failed (file may be open in Excel):', err);
+        state.excelLockPending = true;
+        scheduleLockedExcelRetry();
+        if (!silent) {
+          showToast('Saved in app — Excel file is open. Will auto-update once you close Excel!', 'info');
+        }
+      } finally {
+        state.excelSyncInProgress = false;
+        updateSyncBadge();
+
+        if (state.excelSyncQueued) {
+          state.excelSyncQueued = false;
+          await autoSaveLinkedExcel({ silent });
+        }
+      }
+      return synced;
+    }
+
     function parseExcelDate(val) {
       if (!val) return '';
-      if (typeof val === 'number') {
+      if (typeof val === 'number' && typeof XLSX !== 'undefined') {
         const d = XLSX.SSF.parse_date_code(val);
         if (d) return `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
+      }
+      if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}/.test(val.trim())) {
+        return val.trim().slice(0, 10);
       }
       const d = new Date(val);
       if (!isNaN(d.getTime())) {
@@ -2923,7 +3367,7 @@
       const accounts = getAccounts();
       const reqs = getRequirements();
 
-      // 1. Balance Sheet (All 12 months of selected year + Yearly Category Summary)
+      // 1. Balance Sheet
       const bsRows = [[`Balance Sheet ${yearStr}`, ...accounts, 'Available Amount']];
       for (let m = 1; m <= 12; m++) {
         const mKey = `${yearStr}-${String(m).padStart(2, '0')}`;
@@ -2938,7 +3382,6 @@
         bsRows.push(['Total', ...accounts.map(a => bal[a]?.closing ?? 0), avail]);
       }
 
-      // Append Yearly Category Spends vs Budget at the bottom of Balance Sheet
       const yearTxs = getYearTransactions(yearStr);
       const yearlySpend = computeCategoryNetSpend(yearTxs);
       const cats = getBudgetCategories();
@@ -2951,7 +3394,7 @@
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(bsRows), `Balance sheet ${yearStr}`);
 
-      // 2. Individual Monthly Sheets (Jan .. Dec) matching user's exact tracker columns & custom labels
+      // 2. Monthly Sheets (Jan .. Dec)
       MONTHS.forEach((mName, idx) => {
         const mKey = `${yearStr}-${String(idx + 1).padStart(2, '0')}`;
         const mTxs = getMonthTransactions(mKey).slice().reverse();
@@ -2970,7 +3413,7 @@
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), mName);
       });
 
-      // 3. Budgets Sheet (Custom Sections + Default & Monthly Plan for the year)
+      // 3. Budgets Sheet
       const budgetRows = [
         ['Section', 'Default Monthly', ...MONTHS, 'Yearly Total'],
         ...cats.map(cat => {
@@ -2983,38 +3426,45 @@
 
       // 4. Personal Loans Sheet
       const loanRows = [
-        ['Date', 'Name', 'Nature', 'Direction', 'Amount', 'Settled'],
-        ...state.loans.map(l => [
-          l.date || '',
-          l.name || '',
-          l.nature || 'Friendly Loan',
-          l.direction || 'Credit',
-          round2(l.amount),
-          l.settled ? 'Yes' : 'No'
-        ])
+        ['Date', 'Name', 'Nature', 'Direction', 'Principal', 'Interest Rate (%)', 'Interest Amount', 'Total', 'Settled', 'Days Elapsed', 'Settled Date'],
+        ...state.loans.map(l => {
+          const calc = getPersonalLoanCalc(l);
+          return [
+            l.date || '',
+            l.name || '',
+            l.nature || 'Friendly Loan',
+            l.direction || 'Credit',
+            calc.principal,
+            calc.rate,
+            calc.interest,
+            calc.total,
+            l.settled ? 'Yes' : 'No',
+            calc.days,
+            l.settledDate || ''
+          ];
+        })
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(loanRows), 'Loans');
 
       // 5. Gold & Crop Loans Sheet
       const goldRows = [
-        ['Date', 'Source', 'Principal', 'Interest Rate (%)', 'Interest Amount', 'Total Payable'],
+        ['Date', 'Source', 'Principal', 'Interest Rate (%)', 'Interest Amount', 'Total Payable', 'Days Elapsed'],
         ...state.goldLoans.map(g => {
-          const principal = round2(g.principal);
-          const rate = round2(g.rate);
-          const interest = round2((principal * rate) / 100);
+          const calc = getGoldLoanCalc(g);
           return [
             g.date || '',
             g.source || '',
-            principal,
-            rate,
-            interest,
-            round2(principal + interest)
+            calc.principal,
+            calc.rate,
+            calc.interest,
+            calc.total,
+            calc.days
           ];
         })
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(goldRows), 'Gold & Crop Loans');
 
-      // 6. Config Sheet (Custom Accounts, Requirements & Headings)
+      // 6. Config Sheet
       const configRows = [
         ['Type', 'Key / Name', 'Value / Flag'],
         ...accounts.map(a => ['ACCOUNT', a, isCCAccount(a) ? 'CC' : 'STANDARD']),
@@ -3026,233 +3476,410 @@
       return { wb, fileName: `Financial_${yearStr}_Tracker.xlsx` };
     }
 
-    function markExcelSynced() {
-      state.excelDirty = false;
-      state.settings.lastExcelSync = new Date().toISOString();
-      saveLocalState(false, false);
-      renderApp();
-    }
-
-    // Shared Excel Workbook Parser (used by both Local File Picker & OneDrive Pull)
     function parseExcelArrayBuffer(arrayBuffer) {
-      const yearStr = state.selectedMonthKey.slice(0, 4);
       const wb = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
-      const importedTxs = [];
-      const importedLoans = [];
-      const importedGold = [];
-      let importedInitialJan = null;
-      let importedBudgetsConfig = null;
-      let importedAppConfig = null;
+      const yearStr = state.selectedMonthKey.slice(0, 4);
+      const transactions = [];
+      const loans = [];
+      const goldLoans = [];
+      const discoveredAccounts = new Set();
+      const discoveredReqs = new Set();
+      let initialJan = null;
+      let budgetsConfig = null;
+      let appConfig = null;
 
-      // 0A. Parse Config Sheet (Custom Accounts, Requirements & Headings)
-      if (wb.Sheets['Config']) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['Config'], { header: 1, defval: '' });
-        const parsedAccounts = [];
-        const parsedCC = [];
-        const parsedReqs = [];
-        const parsedHeadings = {};
+      // 1. Config Sheet
+      const configSheetName = wb.SheetNames.find(n => n.trim().toLowerCase() === 'config');
+      if (configSheetName) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[configSheetName], { header: 1, defval: '' });
+        const accs = [];
+        const ccs = [];
+        const reqs = [];
+        const headings = {};
         for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const kind = String(r[0] || '').trim().toUpperCase();
-          const key = String(r[1] || '').trim();
-          const val = String(r[2] || '').trim();
+          const type = String(rows[i][0] || '').trim().toUpperCase();
+          const key = String(rows[i][1] || '').trim();
+          const val = String(rows[i][2] || '').trim();
           if (!key) continue;
-          if (kind === 'ACCOUNT') {
-            if (!parsedAccounts.includes(key)) parsedAccounts.push(key);
-            if (val.toUpperCase() === 'CC' && !parsedCC.includes(key)) parsedCC.push(key);
-          } else if (kind === 'REQUIREMENT') {
-            if (!parsedReqs.includes(key)) parsedReqs.push(key);
-          } else if (kind === 'HEADING' && val) {
-            parsedHeadings[key] = val;
+          if (type === 'ACCOUNT') {
+            accs.push(key);
+            if (val.toUpperCase() === 'CC') ccs.push(key);
+          } else if (type === 'REQUIREMENT') {
+            reqs.push(key);
+          } else if (type === 'HEADING' && val) {
+            headings[key] = val;
           }
         }
-        importedAppConfig = {
-          accounts: parsedAccounts.length ? parsedAccounts : null,
-          ccAccounts: parsedAccounts.length ? parsedCC : null,
-          requirements: parsedReqs.length ? parsedReqs : null,
-          headings: Object.keys(parsedHeadings).length ? parsedHeadings : null
+        appConfig = {
+          accounts: accs.length ? accs : null,
+          ccAccounts: ccs,
+          requirements: reqs.length ? reqs : null,
+          headings: Object.keys(headings).length ? headings : null
         };
       }
 
-      // 0B. Parse Budgets Sheet first (so custom sections are recognized during tx import)
-      if (wb.Sheets['Budgets']) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['Budgets'], { header: 1, defval: '' });
-        const parsedCats = [];
-        const parsedDefaults = {};
-        const parsedByMonth = {};
+      // 2. Budgets Sheet
+      const budgetsSheetName = wb.SheetNames.find(n => n.trim().toLowerCase() === 'budgets');
+      if (budgetsSheetName) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[budgetsSheetName], { header: 1, defval: '' });
+        const categories = [];
+        const budgets = {};
+        const budgetsByMonth = {};
         for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const sec = String(r[0] || '').trim();
-          if (!sec || sec.toLowerCase() === 'none') continue;
-          if (!parsedCats.includes(sec)) parsedCats.push(sec);
-          const defAmt = round2(r[1]);
-          parsedDefaults[sec] = defAmt;
-          MONTHS.forEach((_, mIdx) => {
-            const cellVal = r[2 + mIdx];
-            if (cellVal !== '' && cellVal !== undefined) {
-              const mAmt = round2(cellVal);
-              if (mAmt !== defAmt) {
-                const mKey = `${yearStr}-${String(mIdx + 1).padStart(2, '0')}`;
-                if (!parsedByMonth[mKey]) parsedByMonth[mKey] = {};
-                parsedByMonth[mKey][sec] = mAmt;
+          const row = rows[i];
+          const sec = String(row[0] || '').trim();
+          if (!sec) continue;
+          categories.push(sec);
+          const defVal = round2(row[1] || 0);
+          budgets[sec] = defVal;
+          for (let m = 0; m < 12; m++) {
+            const cell = row[2 + m];
+            if (cell !== '' && cell !== null && cell !== undefined && !isNaN(Number(cell))) {
+              const mVal = round2(cell);
+              if (mVal !== defVal) {
+                const mKey = `${yearStr}-${String(m + 1).padStart(2, '0')}`;
+                if (!budgetsByMonth[mKey]) budgetsByMonth[mKey] = {};
+                budgetsByMonth[mKey][sec] = mVal;
               }
             }
-          });
+          }
         }
-        if (parsedCats.length > 0) {
-          importedBudgetsConfig = {
-            categories: parsedCats,
-            budgets: parsedDefaults,
-            budgetsByMonth: parsedByMonth
-          };
+        if (categories.length > 0) {
+          budgetsConfig = { categories, budgets, budgetsByMonth };
         }
       }
 
-      const knownAccounts = importedAppConfig?.accounts ? [...importedAppConfig.accounts] : [...getAccounts()];
-      const knownReqs = importedAppConfig?.requirements ? [...importedAppConfig.requirements] : [...getRequirements()];
-      const knownCats = importedBudgetsConfig
-        ? [...importedBudgetsConfig.categories, 'None']
-        : getAllCategories();
-
-      // 1. Parse monthly sheets (Jan..Dec)
-      wb.SheetNames.forEach(sheetName => {
-        const cleanName = sheetName.trim();
-        if (MONTHS.includes(cleanName)) {
-          const ws = wb.Sheets[sheetName];
-          const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-          for (let i = 1; i < rows.length; i++) {
-            const r = rows[i];
-            const desc = String(r[1] || '').trim();
-            const credit = round2(r[2]);
-            const debit = round2(r[3]);
-            const rawAcc = String(r[4] || '').trim();
-            if (!desc && !credit && !debit) continue;
-            if (!rawAcc) continue;
-
-            let matchedAcc = knownAccounts.find(a => a.toLowerCase() === rawAcc.toLowerCase());
-            if (!matchedAcc) {
-              matchedAcc = rawAcc;
-              knownAccounts.push(matchedAcc);
+      // 3. Balance Sheet
+      const bsSheetName = wb.SheetNames.find(n => n.trim().toLowerCase().startsWith('balance sheet'));
+      if (bsSheetName) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[bsSheetName], { header: 1, defval: '' });
+        let headerRow = null;
+        for (let i = 0; i < Math.min(rows.length, 20); i++) {
+          const firstCell = String(rows[i][0] || '').trim().toLowerCase();
+          if (firstCell === 'type') {
+            headerRow = rows[i];
+          } else if (firstCell === 'initial amount' && headerRow) {
+            const initMap = {};
+            for (let c = 1; c < headerRow.length; c++) {
+              const accName = String(headerRow[c] || '').trim();
+              if (!accName || accName.toLowerCase() === 'available amount' || accName.toLowerCase() === 'loans') continue;
+              initMap[accName] = round2(rows[i][c] || 0);
             }
-
-            const date = parseExcelDate(r[0]) || `${yearStr}-${String(MONTHS.indexOf(cleanName) + 1).padStart(2, '0')}-01`;
-            const rawReq = String(r[5] || knownReqs[0] || 'Personal').trim();
-            let matchedReq = knownReqs.find(req => req.toLowerCase() === rawReq.toLowerCase());
-            if (!matchedReq && rawReq) {
-              matchedReq = rawReq;
-              knownReqs.push(matchedReq);
-            }
-            const rawCat = String(r[6] || 'None').trim();
-            const matchedCat = knownCats.find(c => c.toLowerCase() === rawCat.toLowerCase()) || (rawCat || 'None');
-            if (matchedCat !== 'None' && !knownCats.includes(matchedCat)) {
-              knownCats.push(matchedCat);
-            }
-
-            importedTxs.push({
-              id: generateId('imp_tx'),
-              date,
-              description: desc || 'Imported Entry',
-              credit,
-              debit,
-              account: matchedAcc,
-              requirement: matchedReq || knownReqs[0] || 'Personal',
-              category: matchedCat,
-              createdAt: Date.now() + i
-            });
+            if (Object.keys(initMap).length > 0) initialJan = initMap;
+            break;
           }
+        }
+      }
+
+      // 4. Monthly Sheets (Jan .. Dec)
+      const defaultAcc = (appConfig?.accounts?.[0]) || getAccounts()[0] || 'ICICI';
+      const defaultReq = (appConfig?.requirements?.[0]) || getRequirements()[0] || 'Personal';
+
+      wb.SheetNames.forEach(sheetName => {
+        const mIdx = MONTHS.findIndex(m => m.toLowerCase() === sheetName.trim().toLowerCase());
+        if (mIdx === -1) return;
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+        for (let i = 1; i < rows.length; i++) {
+          const row = rows[i];
+          const rawDate = row[0];
+          const desc = String(row[1] || '').trim();
+          const credit = round2(row[2] || 0);
+          const debit = round2(row[3] || 0);
+          const account = String(row[4] || '').trim();
+          const requirement = String(row[5] || '').trim();
+          const category = String(row[6] || '').trim();
+
+          if (!desc && !credit && !debit) continue;
+          const date = parseExcelDate(rawDate) || `${yearStr}-${String(mIdx + 1).padStart(2, '0')}-01`;
+          const finalAcc = account || defaultAcc;
+          const finalReq = requirement || defaultReq;
+
+          if (account) discoveredAccounts.add(account);
+          if (requirement) discoveredReqs.add(requirement);
+
+          transactions.push({
+            id: generateId('tx'),
+            date,
+            description: desc || 'Transaction',
+            credit,
+            debit,
+            account: finalAcc,
+            requirement: finalReq,
+            category: category || 'None',
+            createdAt: Date.now() + i
+          });
         }
       });
 
-      // 2. Parse Balance Sheet Jan Initial Balances if present
-      const bsSheetName = wb.SheetNames.find(n => n.toLowerCase().includes('balance sheet'));
-      if (bsSheetName) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[bsSheetName], { header: 1, defval: '' });
-        for (let i = 0; i < rows.length; i++) {
-          const firstCell = String(rows[i][0] || '').trim().toLowerCase();
-          if (firstCell === 'initial amount') {
-            const headerRow = rows[i - 1] || [];
-            const map = {};
-            headerRow.forEach((colName, colIdx) => {
-              const rawCol = String(colName || '').trim();
-              const matchedAcc = knownAccounts.find(a => a.toLowerCase() === rawCol.toLowerCase());
-              if (matchedAcc) map[matchedAcc] = round2(rows[i][colIdx]);
+      // 5. Personal Loans Sheet
+      const loansSheetName = wb.SheetNames.find(n => n.trim().toLowerCase() === 'loans');
+      if (loansSheetName) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[loansSheetName], { header: 1, defval: '' });
+        const header0 = String(rows[0]?.[0] || '').trim().toLowerCase();
+        if (header0 === 'date') {
+          const hasInterestCols = String(rows[0]?.[5] || '').trim().toLowerCase().includes('rate')
+            || String(rows[0]?.[5] || '').trim().toLowerCase().includes('interest');
+          for (let i = 1; i < rows.length; i++) {
+            const name = String(rows[i][1] || '').trim();
+            const amount = round2(rows[i][4] || 0);
+            if (!name && !amount) continue;
+            const rate = hasInterestCols ? round2(rows[i][5] || 0) : 0;
+            const settledRaw = hasInterestCols ? rows[i][8] : rows[i][5];
+            const settled = String(settledRaw || '').trim().toLowerCase() === 'yes';
+            const settledDate = hasInterestCols ? parseExcelDate(rows[i][10]) : '';
+            loans.push({
+              id: generateId('loan'),
+              date: parseExcelDate(rows[i][0]),
+              name: name || 'Loan',
+              nature: String(rows[i][2] || 'Friendly Loan').trim(),
+              direction: String(rows[i][3] || 'Credit').trim() === 'Debit' ? 'Debit' : 'Credit',
+              amount,
+              rate,
+              settled,
+              settledDate: settled ? settledDate : ''
             });
-            if (Object.keys(map).length > 0) {
-              importedInitialJan = map;
-              break;
+          }
+        } else {
+          for (let i = 2; i < rows.length; i++) {
+            const cName = String(rows[i][1] || '').trim();
+            const cAmt = round2(rows[i][3] || 0);
+            if (cName && !['total', 'written off', 'balance', 'overall balance'].includes(cName.toLowerCase()) && cAmt > 0) {
+              loans.push({
+                id: generateId('loan'),
+                date: parseExcelDate(rows[i][0]),
+                name: cName,
+                nature: String(rows[i][2] || 'Friendly Loan').trim(),
+                direction: 'Credit',
+                amount: cAmt,
+                settled: false
+              });
+            }
+            const dName = String(rows[i][6] || '').trim();
+            const dAmt = round2(rows[i][8] || 0);
+            if (dName && !['total', 'written off', 'balance'].includes(dName.toLowerCase()) && dAmt > 0) {
+              loans.push({
+                id: generateId('loan'),
+                date: parseExcelDate(rows[i][5]),
+                name: dName,
+                nature: String(rows[i][7] || 'Friendly Loan').trim(),
+                direction: 'Debit',
+                amount: dAmt,
+                settled: false
+              });
             }
           }
         }
       }
 
-      // 3. Parse Loans Sheet
-      if (wb.Sheets['Loans']) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['Loans'], { header: 1, defval: '' });
+      // 6. Gold & Crop Loans Sheet
+      const goldSheetName = wb.SheetNames.find(n => {
+        const low = n.trim().toLowerCase();
+        return low === 'gold & crop loans' || low === 'gold loans' || low === 'sheet1';
+      });
+      if (goldSheetName) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[goldSheetName], { header: 1, defval: '' });
         for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const name = String(r[1] || '').trim();
-          const amt = round2(r[4] !== '' ? r[4] : r[3]);
-          if (!name || !amt) continue;
-          const isNewFormat = r[4] !== '';
-          importedLoans.push({
-            id: generateId('imp_loan'),
-            date: parseExcelDate(r[0]),
-            name,
-            nature: String(r[2] || 'Friendly Loan').trim(),
-            direction: isNewFormat ? (String(r[3] || 'Credit').trim() === 'Debit' ? 'Debit' : 'Credit') : 'Credit',
-            amount: amt,
-            settled: String(r[5] || '').toLowerCase() === 'yes'
-          });
-        }
-      }
-
-      // 4. Parse Gold & Crop Loans Sheet
-      if (wb.Sheets['Gold & Crop Loans']) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['Gold & Crop Loans'], { header: 1, defval: '' });
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const source = String(r[1] || '').trim();
-          if (!source) continue;
-          importedGold.push({
-            id: generateId('imp_gold'),
-            date: parseExcelDate(r[0]),
-            source,
-            principal: round2(r[2]),
-            rate: round2(r[3])
+          const first = String(rows[i][0] || '').trim().toLowerCase();
+          const source = String(rows[i][1] || '').trim();
+          const principal = round2(rows[i][2] || 0);
+          const rate = round2(rows[i][3] || 0);
+          if (first === 'total' || (!source && !principal)) continue;
+          goldLoans.push({
+            id: generateId('gold'),
+            date: parseExcelDate(rows[i][0]),
+            source: source || 'Gold / Crop Loan',
+            principal,
+            rate: rate || 8.75
           });
         }
       }
 
       return {
-        transactions: importedTxs,
-        loans: importedLoans,
-        goldLoans: importedGold,
-        initialJan: importedInitialJan,
-        budgetsConfig: importedBudgetsConfig,
-        appConfig: importedAppConfig,
-        discoveredAccounts: knownAccounts,
-        discoveredReqs: knownReqs
+        transactions,
+        loans,
+        goldLoans,
+        initialJan,
+        budgetsConfig,
+        appConfig,
+        discoveredAccounts: Array.from(discoveredAccounts),
+        discoveredReqs: Array.from(discoveredReqs)
       };
     }
 
-    window.linkLocalExcelFile = async function() {
+    function markExcelSynced() {
+      clearLockedExcelRetry();
+      state.excelDirty = false;
+      state.settings.lastExcelSync = new Date().toISOString();
+      saveLocalState(false);
+      renderApp();
+    }
+
+    async function writeWorkbookToHandle(fileHandle, wb) {
+      const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      const blob = new Blob([wbout], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      const writable = await fileHandle.createWritable({ keepExistingData: false });
+      await writable.write(blob);
+      await writable.close();
+    }
+
+    // Detect if the app is running inside a cross-origin iframe (where File System Access API pickers are blocked)
+    function isCrossOriginSubframe() {
+      if (window.self === window.top) return false;
+      try {
+        void window.top.location.origin;
+        return false;
+      } catch (_) {
+        return true;
+      }
+    }
+
+    function openPreviewPickerBlockedModal() {
+      openCustomModal('Folder Linking Requires Full Browser Tab', `
+        <div class="space-y-3.5 text-xs text-slate-600 leading-relaxed">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900">
+            <b>Why is folder linking blocked right here?</b><br/>
+            Browsers block direct folder &amp; file pickers inside embedded preview frames for security.
+          </div>
+          <p>
+            Once you upload <code>index.html</code> to your <b>GitHub Pages (<code>https://...</code>) link</b> and open it directly in Chrome/Edge, <b>Pick Folder</b>, <b>Link Existing .xlsx</b>, and <b>Auto-Save on Every Change</b> will work smoothly!
+          </p>
+          <div class="space-y-2 pt-1">
+            <button onclick="closeCustomModal(); downloadStandaloneAppHtml();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold shadow-xs hover:bg-emerald-700">
+              Download index.html (for GitHub Pages)
+            </button>
+            <button onclick="closeCustomModal(); downloadExcelCopyFallback();" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold hover:bg-slate-200">
+              Download .xlsx Copy Now
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    window.pickFolderForExcel = async function() {
+      if (isCrossOriginSubframe()) {
+        openPreviewPickerBlockedModal();
+        return;
+      }
+      if (typeof window.showDirectoryPicker !== 'function') {
+        if (typeof window.showSaveFilePicker === 'function') {
+          await linkNewExcelLocation();
+        } else {
+          showToast('Your browser does not support folder auto-save — open your GitHub Pages link in Chrome/Edge', 'info');
+        }
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker({
+          id: 'fintrack-excel-folder',
+          mode: 'readwrite'
+        });
+        state.linkedDirHandle = dirHandle;
+        state.linkedFileHandle = null;
+        state.linkedTargetName = dirHandle.name;
+        state.linkedPermissionState = 'granted';
+        await persistFileTarget('dir', dirHandle);
+        await exportToExcel();
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+        if (err?.name === 'SecurityError' || err?.name === 'NotAllowedError') {
+          showToast('OS restricts root folders (like Downloads). Create/pick a subfolder (e.g. Documents/FinTrack) or tap "Create in New Location".', 'error');
+          return;
+        }
+        showToast('Could not access that folder — try picking a subfolder in Documents', 'error');
+      }
+    };
+
+    window.linkExistingExcelFile = async function() {
+      if (isCrossOriginSubframe()) {
+        openPreviewPickerBlockedModal();
+        return;
+      }
+      if (typeof window.showOpenFilePicker !== 'function') {
+        showToast('File linking requires Chrome or Edge on your GitHub Pages HTTPS link', 'info');
+        return;
+      }
+      try {
+        const [fileHandle] = await window.showOpenFilePicker({
+          id: 'fintrack-excel-file',
+          multiple: false,
+          types: [{
+            description: 'Excel Workbook (.xlsx)',
+            accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] }
+          }]
+        });
+        if (!fileHandle) return;
+        state.linkedPermissionState = 'prompt';
+        const granted = await verifyHandlePermission(fileHandle, 'readwrite');
+        if (!granted) {
+          showToast('Write permission was denied for that file', 'error');
+          return;
+        }
+        state.linkedFileHandle = fileHandle;
+        state.linkedDirHandle = null;
+        state.linkedTargetName = fileHandle.name;
+        await persistFileTarget('file', fileHandle);
+        updateSyncBadge();
+        renderApp();
+        showToast(`Linked "${fileHandle.name}"! Auto-save is now ON.`);
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+        showToast('Could not link existing file — try creating a file in a subfolder', 'error');
+      }
+    };
+
+    window.linkNewExcelLocation = async function() {
+      if (isCrossOriginSubframe()) {
+        openPreviewPickerBlockedModal();
+        return;
+      }
       if (typeof window.showSaveFilePicker !== 'function') {
-        showToast('Direct file linking not supported on this browser; use Save .xlsx instead.', 'info');
+        showToast('Location picker not supported on this browser — downloading copy instead', 'info');
+        downloadExcelCopyFallback();
         return;
       }
       try {
         const yearStr = state.selectedMonthKey.slice(0, 4);
         const handle = await window.showSaveFilePicker({
+          id: 'fintrack-excel-file',
           suggestedName: `Financial_${yearStr}_Tracker.xlsx`,
           types: [{
-            description: 'Excel Workbook',
+            description: 'Excel Workbook (.xlsx)',
             accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] }
           }]
         });
         state.linkedFileHandle = handle;
+        state.linkedDirHandle = null;
+        state.linkedTargetName = handle.name;
+        state.linkedPermissionState = 'granted';
+        await persistFileTarget('file', handle);
         await exportToExcel();
       } catch (err) {
-        if (err?.name !== 'AbortError') showToast('Could not link file', 'error');
+        if (err?.name === 'AbortError') return;
+        showToast('Could not save to chosen location — try a subfolder in Documents', 'error');
+      }
+    };
+
+    window.unlinkLocalExcelTarget = async function() {
+      state.linkedFileHandle = null;
+      state.linkedDirHandle = null;
+      state.linkedTargetName = '';
+      await clearSavedFileTarget();
+      updateSyncBadge();
+      renderApp();
+      showToast('Unlinked Excel location — pick a new file or folder anytime', 'info');
+    };
+
+    window.downloadExcelCopyFallback = function() {
+      try {
+        const { wb, fileName } = buildExcelWorkbook();
+        XLSX.writeFile(wb, fileName);
+        markExcelSynced();
+        showToast(`Downloaded copy: ${fileName}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Download failed', 'error');
       }
     };
 
@@ -3260,28 +3887,131 @@
       try {
         const { wb, fileName } = buildExcelWorkbook();
 
-        // If user linked a local file handle, overwrite it directly in place
+        if (state.linkedDirHandle) {
+          try {
+            const granted = await verifyHandlePermission(state.linkedDirHandle, 'readwrite');
+            if (!granted) {
+              showToast('Please allow folder permission to update the same file', 'error');
+              return;
+            }
+            const targetFileHandle = await state.linkedDirHandle.getFileHandle(fileName, { create: true });
+            await writeWorkbookToHandle(targetFileHandle, wb);
+            markExcelSynced();
+            showToast(`Updated ${state.linkedDirHandle.name}/${fileName} in place!`);
+            return;
+          } catch (err) {
+            console.error('Folder overwrite failed:', err);
+            openFileOverwriteFailedModal(err);
+            return;
+          }
+        }
+
         if (state.linkedFileHandle) {
           try {
-            const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-            const writable = await state.linkedFileHandle.createWritable();
-            await writable.write(new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-            await writable.close();
+            const granted = await verifyHandlePermission(state.linkedFileHandle, 'readwrite');
+            if (!granted) {
+              showToast('Please allow file write permission to update the same file', 'error');
+              return;
+            }
+            await writeWorkbookToHandle(state.linkedFileHandle, wb);
             markExcelSynced();
-            showToast(`Updated ${state.linkedFileHandle.name} directly!`);
+            showToast(`Updated ${state.linkedFileHandle.name} in place!`);
             return;
-          } catch (_) {
-            // Fall back to standard download if permission expired
-            state.linkedFileHandle = null;
+          } catch (err) {
+            console.error('File overwrite failed:', err);
+            openFileOverwriteFailedModal(err);
+            return;
           }
+        }
+
+        if (typeof window.showSaveFilePicker === 'function' && !isCrossOriginSubframe()) {
+          await linkNewExcelLocation();
+          return;
         }
 
         XLSX.writeFile(wb, fileName);
         markExcelSynced();
-        showToast(`Saved ${fileName} to your device!`);
+        showToast(`Saved ${fileName} to Downloads`);
       } catch (err) {
         console.error(err);
         showToast('Export failed', 'error');
+      }
+    };
+
+    function openFileOverwriteFailedModal(err) {
+      openCustomModal('Could Not Update Linked File', `
+        <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+          <p>
+            Android/Browser could not overwrite the previously linked file (it may have been moved, renamed, or locked by Excel).
+          </p>
+          <p class="text-[11px] text-slate-400">Details: ${escapeHtml(err?.message || 'Permission or file lock error')}</p>
+          <div class="space-y-2 pt-1">
+            ${typeof window.showOpenFilePicker === 'function' ? `
+              <button onclick="closeCustomModal(); linkExistingExcelFile();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold">
+                Relink Existing .xlsx File
+              </button>
+            ` : ''}
+            ${typeof window.showSaveFilePicker === 'function' ? `
+              <button onclick="closeCustomModal(); linkNewExcelLocation();" class="w-full py-2.5 rounded-xl bg-sky-600 text-white font-bold">
+                Pick Folder & Save Location
+              </button>
+            ` : ''}
+            <button onclick="closeCustomModal(); downloadExcelCopyFallback();" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold">
+              Download Separate Copy Instead
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    window.loadFromLinkedExcelFile = async function() {
+      try {
+        let fileHandle = state.linkedFileHandle;
+        if (!fileHandle && state.linkedDirHandle) {
+          const granted = await verifyHandlePermission(state.linkedDirHandle, 'read');
+          if (!granted) {
+            showToast('Permission required to read linked folder', 'error');
+            return;
+          }
+          const yearStr = state.selectedMonthKey.slice(0, 4);
+          fileHandle = await state.linkedDirHandle.getFileHandle(`Financial_${yearStr}_Tracker.xlsx`);
+        }
+        if (!fileHandle) {
+          showToast('No linked Excel file yet', 'info');
+          return;
+        }
+        const granted = await verifyHandlePermission(fileHandle, 'read');
+        if (!granted) {
+          showToast('Read permission denied', 'error');
+          return;
+        }
+        const file = await fileHandle.getFile();
+        const buffer = await file.arrayBuffer();
+        const parsed = parseExcelArrayBuffer(buffer);
+        state.pendingImportData = parsed;
+
+        openCustomModal('Reload from Linked Excel', `
+          <div class="space-y-4">
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-sky-900 leading-relaxed">
+              Read <b>${escapeHtml(file.name)}</b>.<br/>
+              Found <b>${parsed.transactions.length}</b> transactions, <b>${parsed.loans.length}</b> personal loans, and <b>${parsed.goldLoans.length}</b> gold/crop loans.
+              <div class="mt-1.5 text-[11px] text-sky-800">
+                <b>Smart Merge</b> adds only new rows and skips duplicates. <b>Replace App Data</b> mirrors the Excel file exactly.
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="confirmExcelImport('merge')" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+                Smart Merge
+              </button>
+              <button onclick="confirmExcelImport('replace')" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                Replace App Data
+              </button>
+            </div>
+          </div>
+        `);
+      } catch (err) {
+        console.error(err);
+        showToast('Could not read linked Excel file', 'error');
       }
     };
 
@@ -3302,15 +4032,14 @@
           markExcelSynced();
           showToast('Excel file shared / saved!');
         } else {
-          // Fallback to download
           XLSX.writeFile(wb, fileName);
           markExcelSynced();
           showToast(`Saved ${fileName} to Downloads!`);
         }
       } catch (err) {
         if (err?.name !== 'AbortError') {
-          showToast('Share unavailable — downloading instead', 'info');
-          exportToExcel();
+          showToast('Share unavailable — downloading copy instead', 'info');
+          downloadExcelCopyFallback();
         }
       }
     };
@@ -3333,7 +4062,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button onclick="confirmExcelImport('merge')" class="py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">
-                Merge with App
+                Smart Merge (No Dupes)
               </button>
               <button onclick="confirmExcelImport('replace')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
                 Replace All Data
@@ -3342,24 +4071,91 @@
           `;
         } catch (err) {
           console.error(err);
-          showToast('Could not parse Excel file', 'error');
+          showToast('Could not read Excel file', 'error');
         }
       };
       reader.readAsArrayBuffer(file);
     };
 
-    window.confirmExcelImport = function(mode = 'merge', sourceLabel = 'Excel') {
+    // Multiset-aware deduplication so identical existing records aren't duplicated on Merge
+    function getTxSignature(tx) {
+      return [
+        (tx.date || '').trim(),
+        (tx.description || '').trim().toLowerCase(),
+        round2(tx.credit || 0).toFixed(2),
+        round2(tx.debit || 0).toFixed(2),
+        (tx.account || '').trim().toLowerCase(),
+        (tx.requirement || '').trim().toLowerCase(),
+        (tx.category || 'None').trim().toLowerCase()
+      ].join('|');
+    }
+
+    function getLoanSignature(l) {
+      return [
+        (l.date || '').trim(),
+        (l.name || '').trim().toLowerCase(),
+        (l.nature || '').trim().toLowerCase(),
+        (l.direction || 'Credit').trim().toLowerCase(),
+        round2(l.amount || 0).toFixed(2),
+        round2(l.rate || 0).toFixed(2)
+      ].join('|');
+    }
+
+    function getGoldLoanSignature(g) {
+      return [
+        (g.date || '').trim(),
+        (g.source || '').trim().toLowerCase(),
+        round2(g.principal || 0).toFixed(2),
+        round2(g.rate || 0).toFixed(2)
+      ].join('|');
+    }
+
+    function mergeWithoutDuplicates(existingList, incomingList, getSig) {
+      const existingCounts = {};
+      existingList.forEach(item => {
+        const sig = getSig(item);
+        existingCounts[sig] = (existingCounts[sig] || 0) + 1;
+      });
+      const seenIncoming = {};
+      const added = [];
+      let skipped = 0;
+
+      incomingList.forEach(item => {
+        const sig = getSig(item);
+        seenIncoming[sig] = (seenIncoming[sig] || 0) + 1;
+        if (seenIncoming[sig] <= (existingCounts[sig] || 0)) {
+          skipped++;
+        } else {
+          added.push(item);
+        }
+      });
+
+      return { merged: [...existingList, ...added], addedCount: added.length, skippedCount: skipped };
+    }
+
+    window.confirmExcelImport = function(mode = 'merge') {
       if (!state.pendingImportData) return;
       const { transactions, loans, goldLoans, initialJan, budgetsConfig, appConfig, discoveredAccounts, discoveredReqs } = state.pendingImportData;
 
+      let addedSummary = '';
       if (mode === 'replace') {
         state.transactions = [...transactions];
         state.loans = [...loans];
         state.goldLoans = [...goldLoans];
       } else {
-        state.transactions = [...state.transactions, ...transactions];
-        state.loans = [...state.loans, ...loans];
-        state.goldLoans = [...state.goldLoans, ...goldLoans];
+        const txRes = mergeWithoutDuplicates(state.transactions, transactions, getTxSignature);
+        const loanRes = mergeWithoutDuplicates(state.loans, loans, getLoanSignature);
+        const goldRes = mergeWithoutDuplicates(state.goldLoans, goldLoans, getGoldLoanSignature);
+
+        state.transactions = txRes.merged;
+        state.loans = loanRes.merged;
+        state.goldLoans = goldRes.merged;
+
+        const totalAdded = txRes.addedCount + loanRes.addedCount + goldRes.addedCount;
+        const totalSkipped = txRes.skippedCount + loanRes.skippedCount + goldRes.skippedCount;
+        addedSummary = totalAdded === 0
+          ? `Already up to date (${totalSkipped} existing skipped)`
+          : `Added ${totalAdded} new (${totalSkipped} duplicates skipped)`;
       }
 
       if (appConfig?.accounts) {
@@ -3424,508 +4220,247 @@
       }
 
       state.pendingImportData = null;
-      const nowIso = new Date().toISOString();
-      if (sourceLabel === 'OneDrive') {
-        state.oneDrive.dirty = false;
-        state.settings.oneDrive.lastSync = nowIso;
-      } else {
-        state.excelDirty = false;
-        state.settings.lastExcelSync = nowIso;
-      }
+      state.excelDirty = false;
+      state.settings.lastExcelSync = new Date().toISOString();
+      const previewBox = document.getElementById('import-preview-box');
+      if (previewBox) previewBox.classList.add('hidden');
+      const fileInp = document.getElementById('excel-file-input');
+      if (fileInp) fileInp.value = '';
+
       populateTxDropdowns();
       syncStaticHeadings();
-      saveLocalState(false, false);
+      saveLocalState(false);
       closeCustomModal();
-      showToast(`${mode === 'replace' ? 'Replaced' : 'Merged'} data from ${sourceLabel}!`);
+      showToast(mode === 'replace' ? 'Replaced app data from Excel!' : addedSummary);
       renderApp();
-    };
-
-    // =========================================================================
-    // 9B. MICROSOFT ONEDRIVE DIRECT SYNC (MSAL.js + MICROSOFT GRAPH API)
-    // =========================================================================
-    const ONEDRIVE_SCOPES = ['User.Read', 'Files.ReadWrite'];
-
-    function getOneDriveRedirectUri() {
-      if (window.location.protocol === 'file:') return 'https://your-app-link.netlify.app/';
-      return `${window.location.origin}${window.location.pathname}`;
-    }
-
-    function buildOneDriveGraphUrl(folder, fileName) {
-      const cleanFolder = String(folder || 'FinTrack')
-        .replace(/^\/+|\/+$/g, '')
-        .split('/')
-        .map(s => s.trim())
-        .filter(Boolean)
-        .map(s => encodeURIComponent(s))
-        .join('/');
-      const encodedFile = encodeURIComponent(fileName);
-      const fullPath = cleanFolder ? `${cleanFolder}/${encodedFile}` : encodedFile;
-      return `https://graph.microsoft.com/v1.0/me/drive/root:/${fullPath}:/content`;
-    }
-
-    async function initOneDriveMsal() {
-      const cfg = state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG;
-      if (!cfg.clientId || typeof window.msal === 'undefined') {
-        state.oneDrive.msalInstance = null;
-        state.oneDrive.account = null;
-        updateSyncBadge();
-        return;
-      }
-
-      try {
-        const authority = cfg.authorityType === 'common'
-          ? 'https://login.microsoftonline.com/common'
-          : 'https://login.microsoftonline.com/consumers';
-
-        const instance = new window.msal.PublicClientApplication({
-          auth: {
-            clientId: cfg.clientId.trim(),
-            authority,
-            redirectUri: getOneDriveRedirectUri()
-          },
-          cache: {
-            cacheLocation: 'localStorage',
-            storeAuthStateInCookie: false
-          }
-        });
-
-        state.oneDrive.msalInstance = instance;
-
-        // Complete redirect login if returning from Microsoft sign-in on mobile
-        const redirectRes = await instance.handleRedirectPromise();
-        if (redirectRes && redirectRes.account) {
-          state.oneDrive.account = redirectRes.account;
-          state.settings.oneDrive.accountEmail = redirectRes.account.username || '';
-          saveLocalState(false, false);
-          showToast(`Connected OneDrive (${redirectRes.account.username})!`);
-        } else {
-          const accounts = instance.getAllAccounts();
-          if (accounts && accounts.length > 0) {
-            state.oneDrive.account = accounts[0];
-            state.settings.oneDrive.accountEmail = accounts[0].username || '';
-          } else {
-            state.oneDrive.account = null;
-          }
-        }
-      } catch (err) {
-        console.error('MSAL init error:', err);
-        state.oneDrive.lastError = err?.message || 'OneDrive init failed';
-      }
-      updateSyncBadge();
-      renderApp();
-    }
-
-    async function getOneDriveAccessToken(interactive = true) {
-      if (!state.oneDrive.msalInstance) {
-        await initOneDriveMsal();
-      }
-      const instance = state.oneDrive.msalInstance;
-      if (!instance) {
-        throw new Error('OneDrive is not configured yet');
-      }
-
-      if (!state.oneDrive.account) {
-        const accounts = instance.getAllAccounts();
-        if (accounts.length > 0) state.oneDrive.account = accounts[0];
-      }
-
-      if (!state.oneDrive.account) {
-        if (!interactive) return null;
-        await signInOneDrive();
-        if (!state.oneDrive.account) return null;
-      }
-
-      try {
-        const silentRes = await instance.acquireTokenSilent({
-          scopes: ONEDRIVE_SCOPES,
-          account: state.oneDrive.account
-        });
-        return silentRes.accessToken;
-      } catch (silentErr) {
-        if (!interactive) return null;
-        try {
-          const popupRes = await instance.acquireTokenPopup({
-            scopes: ONEDRIVE_SCOPES,
-            account: state.oneDrive.account
-          });
-          return popupRes.accessToken;
-        } catch (popupErr) {
-          // On mobile standalone PWAs where popups are blocked, fall back to redirect
-          if (popupErr?.errorCode === 'popup_window_error' || popupErr?.errorCode === 'empty_window_error') {
-            await instance.acquireTokenRedirect({ scopes: ONEDRIVE_SCOPES });
-            return null;
-          }
-          throw popupErr;
-        }
-      }
-    }
-
-    window.signInOneDrive = async function() {
-      const cfg = state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG;
-      if (!cfg.clientId) {
-        openOneDriveSetupModal();
-        return;
-      }
-      if (window.location.protocol === 'file:' || window.self !== window.top) {
-        showToast('Open your hosted https:// app link to sign in to Microsoft OneDrive', 'info');
-        openOneDriveSetupModal();
-        return;
-      }
-      if (typeof window.msal === 'undefined') {
-        showToast('Connect to the internet to sign in to OneDrive', 'error');
-        return;
-      }
-
-      try {
-        if (!state.oneDrive.msalInstance) await initOneDriveMsal();
-        const instance = state.oneDrive.msalInstance;
-        try {
-          const res = await instance.loginPopup({ scopes: ONEDRIVE_SCOPES });
-          if (res?.account) {
-            state.oneDrive.account = res.account;
-            state.oneDrive.lastError = '';
-            state.settings.oneDrive.accountEmail = res.account.username || '';
-            saveLocalState(false, false);
-            showToast(`Signed in to OneDrive (${res.account.username})`);
-            closeCustomModal();
-            renderApp();
-          }
-        } catch (popupErr) {
-          if (popupErr?.errorCode === 'popup_window_error' || popupErr?.errorCode === 'empty_window_error') {
-            showToast('Redirecting to Microsoft Sign-In...', 'info');
-            await instance.loginRedirect({ scopes: ONEDRIVE_SCOPES });
-          } else if (popupErr?.errorCode !== 'user_cancelled') {
-            throw popupErr;
-          }
-        }
-      } catch (err) {
-        console.error(err);
-        state.oneDrive.lastError = err?.message || 'Sign-in failed';
-        showToast(`OneDrive sign-in failed: ${err?.errorCode || err?.message || 'Check Client ID & Redirect URI'}`, 'error');
-        updateSyncBadge();
-      }
-    };
-
-    window.signOutOneDrive = async function() {
-      try {
-        if (state.oneDrive.msalInstance && state.oneDrive.account) {
-          // Clear local session cleanly without disrupting mobile PWA navigation
-          const keyPrefix = state.settings.oneDrive.clientId;
-          Object.keys(localStorage).forEach(k => {
-            if (k.includes(keyPrefix) || k.startsWith('msal.')) localStorage.removeItem(k);
-          });
-        }
-      } catch (_) {
-        // Ignore cleanup errors
-      }
-      state.oneDrive.account = null;
-      state.oneDrive.msalInstance = null;
-      state.oneDrive.lastError = '';
-      state.settings.oneDrive.accountEmail = '';
-      saveLocalState(false, false);
-      showToast('Disconnected from OneDrive', 'info');
-      renderApp();
-    };
-
-    function scheduleOneDriveAutoSync() {
-      const cfg = state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG;
-      if (!cfg.autoSync || !cfg.clientId || !state.oneDrive.account) return;
-      if (!navigator.onLine) return;
-
-      if (state.oneDrive.autoSyncTimer) clearTimeout(state.oneDrive.autoSyncTimer);
-      state.oneDrive.autoSyncTimer = setTimeout(() => {
-        uploadToOneDrive(true);
-      }, 1800);
-    }
-
-    window.uploadToOneDrive = async function(isSilentAuto = false) {
-      if (state.oneDrive.syncing) return false;
-      if (!navigator.onLine) {
-        if (!isSilentAuto) showToast('Offline — saved locally on phone; will sync when online', 'info');
-        return false;
-      }
-
-      state.oneDrive.syncing = true;
-      state.oneDrive.lastError = '';
-      updateSyncBadge();
-      if (!isSilentAuto) renderApp();
-
-      try {
-        const token = await getOneDriveAccessToken(!isSilentAuto);
-        if (!token) {
-          state.oneDrive.syncing = false;
-          updateSyncBadge();
-          if (!isSilentAuto) renderApp();
-          return false;
-        }
-
-        const { wb, fileName } = buildExcelWorkbook();
-        const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-        const blob = new Blob([wbout], {
-          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-        });
-
-        const url = buildOneDriveGraphUrl(state.settings.oneDrive.folder, fileName);
-        const resp = await fetch(url, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-          },
-          body: blob
-        });
-
-        if (!resp.ok) {
-          const errText = await resp.text();
-          throw new Error(`HTTP ${resp.status}: ${errText.slice(0, 120)}`);
-        }
-
-        state.oneDrive.dirty = false;
-        state.oneDrive.lastError = '';
-        state.settings.oneDrive.lastSync = new Date().toISOString();
-        saveLocalState(false, false);
-
-        showToast(isSilentAuto ? 'Auto-synced to OneDrive ✓' : `Uploaded ${fileName} to OneDrive!`);
-        return true;
-      } catch (err) {
-        console.error('OneDrive upload error:', err);
-        state.oneDrive.lastError = err?.message || 'Upload failed';
-        if (!isSilentAuto) showToast('OneDrive upload failed — check connection or sign in again', 'error');
-        return false;
-      } finally {
-        state.oneDrive.syncing = false;
-        updateSyncBadge();
-        renderApp();
-      }
-    };
-
-    window.downloadFromOneDrive = async function() {
-      if (state.oneDrive.syncing) return;
-      if (!navigator.onLine) {
-        showToast('You are offline — connect to internet to pull from OneDrive', 'error');
-        return;
-      }
-
-      state.oneDrive.syncing = true;
-      updateSyncBadge();
-      renderApp();
-
-      try {
-        const token = await getOneDriveAccessToken(true);
-        if (!token) return;
-
-        const yearStr = state.selectedMonthKey.slice(0, 4);
-        const fileName = `Financial_${yearStr}_Tracker.xlsx`;
-        const url = buildOneDriveGraphUrl(state.settings.oneDrive.folder, fileName);
-
-        const resp = await fetch(url, {
-          method: 'GET',
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-
-        if (resp.status === 404) {
-          showToast(`No ${fileName} found in OneDrive yet — upload first!`, 'info');
-          return;
-        }
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
-        }
-
-        const buffer = await resp.arrayBuffer();
-        const parsed = parseExcelArrayBuffer(buffer);
-        state.pendingImportData = parsed;
-
-        openCustomModal('Pull from OneDrive', `
-          <div class="space-y-4">
-            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-sky-900">
-              Downloaded <b>${escapeHtml(fileName)}</b> from OneDrive.<br/>
-              Found <b>${parsed.transactions.length}</b> transactions, <b>${parsed.loans.length}</b> personal loans, and <b>${parsed.goldLoans.length}</b> gold/crop loans.
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="confirmExcelImport('merge', 'OneDrive')" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
-                Merge with Phone
-              </button>
-              <button onclick="confirmExcelImport('replace', 'OneDrive')" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
-                Replace Phone Data
-              </button>
-            </div>
-          </div>
-        `);
-      } catch (err) {
-        console.error('OneDrive download error:', err);
-        showToast('Could not pull file from OneDrive', 'error');
-      } finally {
-        state.oneDrive.syncing = false;
-        updateSyncBadge();
-        renderApp();
-      }
-    };
-
-    window.syncBothLocalAndOneDrive = async function() {
-      let cloudOk = false;
-      if (state.oneDrive.account) {
-        cloudOk = await uploadToOneDrive(false);
-      }
-      await exportToExcel();
-      if (cloudOk) {
-        showToast('Saved locally & synced to OneDrive!');
-      }
-      closeCustomModal();
-    };
-
-    window.toggleOneDriveAutoSync = async function() {
-      state.settings.oneDrive.autoSync = !state.settings.oneDrive.autoSync;
-      await saveSettingsToStore(false, false);
-      showToast(`OneDrive Auto-Sync ${state.settings.oneDrive.autoSync ? 'enabled' : 'disabled'}`);
     };
 
     window.openQuickSyncModal = function() {
-      const odConnected = Boolean(state.oneDrive.account);
+      const hasLinkedTarget = Boolean(state.linkedFileHandle || state.linkedDirHandle);
+      const supportsSavePicker = typeof window.showSaveFilePicker === 'function';
+      const supportsOpenPicker = typeof window.showOpenFilePicker === 'function';
+      const supportsDirPicker = typeof window.showDirectoryPicker === 'function';
       const supportsShare = typeof navigator.share === 'function';
-      const odCfg = state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG;
 
-      openCustomModal('Local & OneDrive Sync', `
+      openCustomModal('Update Local Excel (.xlsx)', `
         <div class="space-y-3">
           <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-1.5 text-xs">
             <div class="flex items-center justify-between">
               <span class="font-semibold text-slate-600">Phone Local Storage</span>
               <span class="font-bold text-emerald-700">Always Saved ✓</span>
             </div>
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-600">Local Excel (.xlsx)</span>
-              <span class="font-bold ${state.excelDirty ? 'text-amber-600' : 'text-emerald-700'}">${state.excelDirty ? 'Needs Update' : 'Up to Date'}</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-600">Microsoft OneDrive</span>
-              <span class="font-bold ${odConnected ? (state.oneDrive.dirty ? 'text-amber-600' : 'text-emerald-700') : 'text-slate-500'}">
-                ${odConnected ? (state.oneDrive.dirty ? 'Pending Sync' : 'Synced ✓') : 'Not Connected'}
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-600">Linked Location</span>
+              <span class="font-bold truncate ${hasLinkedTarget ? 'text-emerald-700' : 'text-amber-600'}">
+                ${hasLinkedTarget ? escapeHtml(state.linkedTargetName || 'Linked ✓') : 'Not linked yet'}
               </span>
+            </div>
+            ${hasLinkedTarget ? `
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-600">Auto-Save on Change</span>
+                <span class="font-bold ${state.settings.autoSaveExcel ? 'text-emerald-700' : 'text-slate-500'}">${state.settings.autoSaveExcel ? 'Enabled ✓' : 'Off'}</span>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-600">Excel Status</span>
+              <span class="font-bold ${state.excelDirty ? 'text-amber-600' : 'text-emerald-700'}">${state.excelDirty ? 'Needs Update' : 'Up to Date'}</span>
             </div>
           </div>
 
-          ${odConnected ? `
-            <button onclick="syncBothLocalAndOneDrive()" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 flex items-center justify-center gap-1.5">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-              <span>Save Both (Local .xlsx + OneDrive)</span>
-            </button>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="uploadToOneDrive(false); closeCustomModal();" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
-                OneDrive Only
-              </button>
-              <button onclick="exportToExcel(); closeCustomModal();" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">
-                Local .xlsx Only
-              </button>
+          <button onclick="closeCustomModal(); exportToExcel();" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 flex items-center justify-center gap-1.5">
+            <i data-lucide="${hasLinkedTarget ? 'save' : 'folder-plus'}" class="w-4 h-4"></i>
+            <span>${hasLinkedTarget ? 'Update Same .xlsx File' : (supportsSavePicker ? 'Pick Folder / File & Save .xlsx' : 'Save Local .xlsx')}</span>
+          </button>
+
+          ${(supportsDirPicker || supportsOpenPicker) ? `
+            <div class="grid ${(supportsDirPicker && supportsOpenPicker) ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+              ${supportsDirPicker ? `
+                <button onclick="closeCustomModal(); pickFolderForExcel();" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200">
+                  Pick Folder
+                </button>
+              ` : ''}
+              ${supportsOpenPicker ? `
+                <button onclick="closeCustomModal(); linkExistingExcelFile();" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200">
+                  Link Existing .xlsx
+                </button>
+              ` : ''}
             </div>
-          ` : `
-            <button onclick="exportToExcel(); closeCustomModal();" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 flex items-center justify-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Save Local Excel (.xlsx)</span>
+          ` : ''}
+
+          ${supportsShare ? `
+            <button onclick="closeCustomModal(); shareExcelFile();" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-xs hover:bg-sky-700 flex items-center justify-center gap-1.5">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>Share .xlsx (OneDrive / Files)</span>
             </button>
-            ${supportsShare ? `
-              <button onclick="shareExcelFile(); closeCustomModal();" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-xs hover:bg-sky-700 flex items-center justify-center gap-1.5">
-                <i data-lucide="share-2" class="w-4 h-4"></i>
-                <span>Send .xlsx to OneDrive App</span>
-              </button>
-            ` : ''}
-            <button onclick="openOneDriveSetupModal()" class="w-full py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-100">
-              ${odCfg.clientId ? 'Sign In / Edit OneDrive Setup' : 'Set Up Automatic OneDrive Sync'}
-            </button>
-          `}
+          ` : ''}
         </div>
       `);
     };
 
-    window.openOneDriveSetupModal = function() {
-      const cfg = state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG;
-      const redirectUri = getOneDriveRedirectUri();
-      const isEmbeddedOrFile = window.self !== window.top || window.location.protocol === 'file:';
+    // =========================================================================
+    // 10. PWA ICON, MANIFEST & STANDALONE HTML DOWNLOAD
+    // =========================================================================
+    function generateAppIconDataURL(size = 512) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
 
-      openCustomModal('Connect Microsoft OneDrive', `
-        <form id="onedrive-setup-form" class="space-y-3.5 text-xs">
-          ${isEmbeddedOrFile ? `
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900 leading-relaxed">
-              <b>Note:</b> Direct Microsoft Sign-In works once you host <code>index.html</code> on your free <b>https://</b> link (like Netlify Drop or GitHub Pages). You can still enter your settings now, or use <b>Share to OneDrive App</b> anytime on mobile.
-            </div>
-          ` : ''}
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#059669');
+      grad.addColorStop(1, '#0f766e');
+      ctx.fillStyle = grad;
+      const r = size * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fill();
 
-          <div class="bg-sky-50/80 border border-sky-200/80 rounded-xl p-3 space-y-2 text-slate-700 leading-relaxed">
-            <div class="font-bold text-sky-900">Free 2-Minute OneDrive Setup (One-Time)</div>
-            <ol class="list-decimal pl-4 space-y-1 text-[11px]">
-              <li>Go to <b>portal.azure.com</b> → Search <b>App registrations</b> → <b>New registration</b>.</li>
-              <li>Choose <b>Personal Microsoft accounts only</b> (for Outlook/Hotmail/Live OneDrive).</li>
-              <li>Under <b>Redirect URI</b>, choose <b>Single-page application (SPA)</b> and paste this exact URL:</li>
-            </ol>
-            <div class="flex items-center gap-1.5 bg-white border border-sky-200 rounded-lg px-2.5 py-1.5">
-              <code class="text-[10px] text-slate-700 truncate flex-1">${escapeHtml(redirectUri)}</code>
-              <button type="button" onclick="copyTextToClipboard('${escapeHtml(redirectUri)}', 'Redirect URL copied!')" class="px-2 py-1 rounded-md bg-sky-600 text-white text-[10px] font-bold shrink-0">Copy</button>
-            </div>
-            <p class="text-[11px]">4. Copy the <b>Application (client) ID</b> from Overview and paste it below.</p>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Microsoft Application (Client) ID</label>
-            <input type="text" id="od-client-id" value="${escapeHtml(cfg.clientId || '')}" placeholder="e.g., 1234abcd-56ef-78gh-90ij-klmnopqrstuv" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-mono outline-none focus:ring-2 focus:ring-sky-500" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">OneDrive Folder</label>
-              <input type="text" id="od-folder" value="${escapeHtml(cfg.folder || 'FinTrack')}" placeholder="FinTrack" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Account Type</label>
-              <select id="od-authority" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white outline-none">
-                <option value="consumers" ${cfg.authorityType !== 'common' ? 'selected' : ''}>Personal MS</option>
-                <option value="common" ${cfg.authorityType === 'common' ? 'selected' : ''}>Personal + Work</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="flex gap-2 pt-1">
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
-              Save Setup
-            </button>
-            <button type="button" onclick="saveAndSignInOneDrive()" class="flex-1 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold shadow-sm hover:bg-sky-700">
-              Save & Sign In
-            </button>
-          </div>
-        </form>
-      `);
-
-      document.getElementById('onedrive-setup-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        await applyOneDriveFormSettings();
-        showToast('OneDrive settings saved');
-        closeCustomModal();
-      });
-    };
-
-    async function applyOneDriveFormSettings() {
-      const clientId = (document.getElementById('od-client-id')?.value || '').trim();
-      const folder = (document.getElementById('od-folder')?.value || 'FinTrack').trim() || 'FinTrack';
-      const authorityType = document.getElementById('od-authority')?.value || 'consumers';
-      state.settings.oneDrive = {
-        ...(state.settings.oneDrive || DEFAULT_ONEDRIVE_CONFIG),
-        clientId,
-        folder,
-        authorityType
-      };
-      state.oneDrive.msalInstance = null;
-      await saveSettingsToStore(false, false);
-      await initOneDriveMsal();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `800 ${Math.round(size * 0.56)}px Inter, Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('₹', size / 2, size / 2 + size * 0.03);
+      return canvas.toDataURL('image/png');
     }
 
-    window.saveAndSignInOneDrive = async function() {
-      await applyOneDriveFormSettings();
-      if (!state.settings.oneDrive.clientId) {
-        showToast('Paste your Microsoft Client ID first', 'error');
+    function initPWA() {
+      try {
+        const icon192 = generateAppIconDataURL(192);
+        const icon512 = generateAppIconDataURL(512);
+
+        if (icon192) {
+          let favicon = document.getElementById('dynamic-favicon');
+          if (!favicon) {
+            favicon = document.createElement('link');
+            favicon.id = 'dynamic-favicon';
+            favicon.rel = 'icon';
+            favicon.type = 'image/png';
+            document.head.appendChild(favicon);
+          }
+          favicon.href = icon192;
+
+          let appleIcon = document.getElementById('dynamic-apple-icon');
+          if (!appleIcon) {
+            appleIcon = document.createElement('link');
+            appleIcon.id = 'dynamic-apple-icon';
+            appleIcon.rel = 'apple-touch-icon';
+            document.head.appendChild(appleIcon);
+          }
+          appleIcon.href = icon192;
+        }
+
+        const appTitle = getHeading('appTitle');
+        const manifestObj = {
+          name: `${appTitle} — Personal Finance`,
+          short_name: appTitle,
+          start_url: window.location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#047857',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        let manifestLink = document.getElementById('dynamic-pwa-manifest');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.id = 'dynamic-pwa-manifest';
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+      } catch (err) {
+        console.warn('PWA manifest setup skipped:', err);
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        if (state.activeTab === 'tools') renderApp();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        state.deferredInstallPrompt = null;
+        state.isStandalone = true;
+        showToast('FinTrack installed on Home Screen!');
+        if (state.activeTab === 'tools') renderApp();
+      });
+    }
+
+    window.triggerNativeInstall = async function() {
+      if (!state.deferredInstallPrompt) {
+        openInstallGuideModal();
         return;
       }
-      await signInOneDrive();
+      try {
+        state.deferredInstallPrompt.prompt();
+        const choice = await state.deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          showToast('Installing app to your Home Screen...');
+        }
+        state.deferredInstallPrompt = null;
+        renderApp();
+      } catch (_) {
+        openInstallGuideModal();
+      }
+    };
+
+    window.downloadStandaloneAppHtml = function() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        // Strip runtime-injected elements so the downloaded index.html is clean
+        ['dynamic-pwa-manifest', 'dynamic-apple-icon', 'dynamic-favicon'].forEach(id => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.remove();
+        });
+        clone.querySelectorAll('head style').forEach(st => {
+          if (st.id !== 'app-custom-styles') st.remove();
+        });
+        const mainEl = clone.querySelector('#main-content');
+        if (mainEl) mainEl.innerHTML = '';
+        const toastEl = clone.querySelector('#toast-container');
+        if (toastEl) toastEl.innerHTML = '';
+        const customBody = clone.querySelector('#custom-modal-body');
+        if (customBody) customBody.innerHTML = '';
+        const monthSel = clone.querySelector('#month-year-select');
+        if (monthSel) monthSel.innerHTML = '';
+        const txModal = clone.querySelector('#tx-modal');
+        if (txModal) txModal.classList.add('hidden');
+        const customModal = clone.querySelector('#custom-modal');
+        if (customModal) customModal.classList.add('hidden');
+
+        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Downloaded index.html — upload to GitHub Pages!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not download index.html', 'error');
+      }
     };
 
     // =========================================================================
-    // 10. NAVIGATION & EVENT BINDINGS
+    // 11. NAVIGATION & EVENT BINDINGS
     // =========================================================================
     window.switchTab = function(tab) {
       state.activeTab = tab;
@@ -3959,127 +4494,15 @@
       showToast(`Auto Carry Forward ${state.settings.autoCarryForward ? 'enabled' : 'disabled'}`);
     };
 
-    // =========================================================================
-    // 11. MOBILE HOME SCREEN (PWA) SETUP & INSTALL GUIDE
-    // =========================================================================
-    function initPWA() {
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        state.deferredInstallPrompt = e;
-        renderApp();
-      });
-
-      window.addEventListener('appinstalled', () => {
-        state.deferredInstallPrompt = null;
-        state.isStandalone = true;
-        showToast('App installed on your Home Screen!');
-        renderApp();
-      });
-
-      // Dynamically create 512x512 app icon & Web App Manifest blob
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const grad = ctx.createLinearGradient(0, 0, 512, 512);
-        grad.addColorStop(0, '#10b981');
-        grad.addColorStop(1, '#065f46');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') ctx.roundRect(0, 0, 512, 512, 108);
-        else ctx.rect(0, 0, 512, 512);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 260px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('₹', 256, 268);
-
-        canvas.toBlob((iconBlob) => {
-          if (!iconBlob) return;
-          const iconUrl = URL.createObjectURL(iconBlob);
-
-          ['icon', 'apple-touch-icon'].forEach(rel => {
-            const link = document.createElement('link');
-            link.rel = rel;
-            link.href = iconUrl;
-            link.setAttribute('data-runtime-pwa', '1');
-            document.head.appendChild(link);
-          });
-
-          const appTitle = getHeading('appTitle');
-          const manifest = {
-            name: appTitle,
-            short_name: appTitle.slice(0, 12),
-            description: 'Personal Finance Tracker & Mobile Excel Sync',
-            start_url: window.location.href,
-            display: 'standalone',
-            background_color: '#f8fafc',
-            theme_color: '#047857',
-            icons: [
-              { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
-          const manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          manifestLink.href = manifestUrl;
-          manifestLink.setAttribute('data-runtime-pwa', '1');
-          document.head.appendChild(manifestLink);
-        }, 'image/png');
-      } catch (_) {
-        // Ignore if blocked in restricted sandbox
-      }
-    }
-
-    window.triggerNativeInstall = async function() {
-      if (!state.deferredInstallPrompt) {
-        openInstallGuideModal();
-        return;
-      }
-      state.deferredInstallPrompt.prompt();
-      const choice = await state.deferredInstallPrompt.userChoice;
-      if (choice.outcome === 'accepted') {
-        showToast('Installing app on Home Screen...');
-      }
-      state.deferredInstallPrompt = null;
+    window.toggleAutoSaveExcel = async function() {
+      state.settings.autoSaveExcel = !state.settings.autoSaveExcel;
+      saveLocalState(false);
       renderApp();
-    };
-
-    window.downloadStandaloneAppHtml = function() {
-      try {
-        const clone = document.documentElement.cloneNode(true);
-        clone.querySelectorAll('link[data-runtime-pwa], style:not(#app-custom-styles)').forEach(el => el.remove());
-        const mainEl = clone.querySelector('#main-content');
-        if (mainEl) mainEl.innerHTML = '';
-        const toastEl = clone.querySelector('#toast-container');
-        if (toastEl) toastEl.innerHTML = '';
-        const modalBody = clone.querySelector('#custom-modal-body');
-        if (modalBody) modalBody.innerHTML = '';
-        const customModal = clone.querySelector('#custom-modal');
-        if (customModal) customModal.classList.add('hidden');
-        const txModal = clone.querySelector('#tx-modal');
-        if (txModal) txModal.classList.add('hidden');
-
-        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Downloaded index.html!');
-      } catch (err) {
-        console.error(err);
-        showToast('Could not download HTML file', 'error');
+      if (state.settings.autoSaveExcel && state.excelDirty) {
+        const synced = await autoSaveLinkedExcel();
+        showToast(synced ? 'Auto-Save ON & Excel updated!' : 'Auto-Save to Excel enabled');
+      } else {
+        showToast(`Auto-Save to Excel ${state.settings.autoSaveExcel ? 'enabled' : 'disabled'}`, 'info');
       }
     };
 
@@ -4096,44 +4519,75 @@
             </div>
 
             <div class="space-y-2">
-              <div class="font-bold text-slate-900 text-sm">Step 1: Get a Free Personal HTTPS Link (1 min)</div>
-              <ol class="list-decimal pl-4 space-y-1.5">
-                <li>Tap <b>Download index.html</b> below (saves 1 single file).</li>
-                <li>Put that <code>index.html</code> inside a new folder (e.g. <code>fintrack</code>).</li>
-                <li>Open <b>app.netlify.com/drop</b> (or <b>GitHub Pages</b> / <b>tiiny.host</b>) and upload that folder to get your private <code>https://...</code> link.</li>
-                <li>Your data still stays <b>100% private on your phone</b> (nothing is sent to any server).</li>
+              <div class="font-bold text-slate-900">Quick 2-Step Setup (Free &amp; Private)</div>
+              <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
+                <li>Tap <b>Download index.html</b> below to save the full app.</li>
+                <li>Upload <code>index.html</code> to <b>GitHub Pages</b> or <b>Netlify Drop</b> to get your free <code>https://</code> link, then open that link on your phone.</li>
               </ol>
-              <button onclick="downloadStandaloneAppHtml()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-xs hover:bg-emerald-700">
-                Download index.html Now
-              </button>
             </div>
-          ` : ''}
+          ` : `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-900">
+              <b>Ready to install!</b> Open your browser menu and add this app to your Home Screen for full-screen access.
+            </div>
+          `}
 
           <div class="space-y-2 pt-1 border-t border-slate-100">
-            <div class="font-bold text-slate-900 text-sm">${(isEmbedded || isLocal) ? 'Step 2: ' : ''}Add App Icon to Home Screen</div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-1">
-              <div class="font-bold text-emerald-800">Android (Google Chrome)</div>
-              <p>Open your link in Chrome → Tap the <b>⋮ (3 dots)</b> menu at top-right → Tap <b>"Add to Home screen"</b> → Choose <b>"Install"</b>.</p>
-            </div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-1">
-              <div class="font-bold text-sky-800">iPhone (Safari)</div>
-              <p>Open your link in Safari → Tap the <b>Share (□↑)</b> button at the bottom → Scroll down and tap <b>"Add to Home Screen"</b> → Tap <b>Add</b>.</p>
-            </div>
+            <div class="font-bold text-slate-900">Android (Chrome)</div>
+            <p class="text-slate-600">Tap <b>⋮ (3 dots)</b> → <b>Add to Home screen</b> → <b>Install</b>.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-bold text-slate-900">iPhone (Safari)</div>
+            <p class="text-slate-600">Tap <b>Share (□↑)</b> → <b>Add to Home Screen</b> → <b>Add</b>.</p>
+          </div>
+
+          <div class="pt-1">
+            <button onclick="closeCustomModal(); downloadStandaloneAppHtml();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold shadow-xs hover:bg-emerald-700">
+              Download index.html
+            </button>
           </div>
         </div>
       `);
     };
 
-    function initMonthSelector() {
+    function refreshMonthSelectorOptions() {
       const sel = document.getElementById('month-year-select');
+      if (!sel) return;
+      const currentYear = new Date().getFullYear();
+      const selectedYear = Number(state.selectedMonthKey.slice(0, 4)) || currentYear;
+      let minYear = Math.min(currentYear - 5, selectedYear);
+      let maxYear = Math.max(currentYear + 5, selectedYear);
+
+      state.transactions.forEach(tx => {
+        const y = Number((tx.date || '').slice(0, 4));
+        if (y >= 2000 && y <= 2099) {
+          if (y < minYear) minYear = y;
+          if (y > maxYear) maxYear = y;
+        }
+      });
+      Object.keys(state.settings.initialBalancesByMonth || {}).forEach(mk => {
+        const y = Number(mk.slice(0, 4));
+        if (y >= 2000 && y <= 2099) {
+          if (y < minYear) minYear = y;
+          if (y > maxYear) maxYear = y;
+        }
+      });
+
       const options = [];
-      [2027, 2028, 2029].forEach(y => {
+      for (let y = minYear; y <= maxYear; y++) {
         for (let m = 1; m <= 12; m++) {
           const key = `${y}-${String(m).padStart(2, '0')}`;
           options.push(`<option value="${key}" ${key === state.selectedMonthKey ? 'selected' : ''}>${MONTHS[m - 1]} ${y}</option>`);
         }
-      });
+      }
       sel.innerHTML = options.join('');
+      sel.value = state.selectedMonthKey;
+    }
+
+    function initMonthSelector() {
+      const sel = document.getElementById('month-year-select');
+      refreshMonthSelectorOptions();
+
       sel.addEventListener('change', (e) => {
         state.selectedMonthKey = e.target.value;
         renderApp();
@@ -4141,18 +4595,18 @@
 
       document.getElementById('btn-prev-month').addEventListener('click', () => {
         const prev = getPrevMonthKey(state.selectedMonthKey);
-        if (prev >= '2027-01') {
+        if (prev >= '2000-01') {
           state.selectedMonthKey = prev;
-          sel.value = prev;
+          refreshMonthSelectorOptions();
           renderApp();
         }
       });
 
       document.getElementById('btn-next-month').addEventListener('click', () => {
         const next = getNextMonthKey(state.selectedMonthKey);
-        if (next <= '2029-12') {
+        if (next <= '2099-12') {
           state.selectedMonthKey = next;
-          sel.value = next;
+          refreshMonthSelectorOptions();
           renderApp();
         }
       });
@@ -4168,6 +4622,34 @@
     document.querySelectorAll('.tx-mode-btn').forEach(btn => {
       btn.addEventListener('click', () => setTxModalMode(btn.dataset.mode));
     });
+
+    // Automatically retry writing pending changes when returning to the app after closing Excel
+    async function retryPendingExcelOnResume() {
+      if (!state.excelLockPending || !state.excelDirty || state.excelSyncInProgress) return;
+      const ok = await autoSaveLinkedExcel({ silent: true });
+      if (ok) {
+        showToast('Excel closed — pending changes synced automatically!');
+      }
+    }
+    let lastActiveDateISO = getTodayISO();
+    function refreshIfDateChanged() {
+      const nowISO = getTodayISO();
+      if (nowISO !== lastActiveDateISO) {
+        lastActiveDateISO = nowISO;
+        if (state.activeTab === 'loans') renderApp();
+      }
+    }
+    window.addEventListener('focus', () => {
+      refreshIfDateChanged();
+      retryPendingExcelOnResume();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        refreshIfDateChanged();
+        retryPendingExcelOnResume();
+      }
+    });
+    setInterval(refreshIfDateChanged, 60 * 60 * 1000);
 
     // Boot App
     initMonthSelector();
